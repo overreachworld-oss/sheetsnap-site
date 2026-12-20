@@ -778,14 +778,14 @@
         </div>
         <h1>
           <span data-lang="en">Zero webpage data leaves your browser.</span>
-          <span data-lang="ko">추출한 웹 데이터는 브라우저 밖으로 나가지 않습니다.</span>
+          <span data-lang="ko">추출 데이터 외부 전송 0건.</span>
         </h1>
         <p class="lead">
           <span data-lang="en">
-            SheetSnap is built on a 100% local-first architecture. This specification explains exactly what runs on your device, why each Chrome permission exists, and what is sent during optional Pro license verification.
+            100% local-first architecture. Scope of in-browser processing, Chrome permission purposes, and optional Pro license verification details.
           </span>
           <span data-lang="ko">
-            SheetSnap은 100% 로컬 처리 아키텍처로 설계되었습니다. 이 문서는 브라우저 내부에서 어떤 작업이 수행되는지, 각 Chrome 권한이 왜 필요한지, 선택적 Pro 라이선스 검증 시 어떤 데이터만 전송되는지 투명하게 설명합니다.
+            100% 로컬 처리 원칙 적용. 브라우저 내부 처리 범위, Chrome 권한 사용 목적, 선택적 Pro 라이선스 검증 전송 항목 안내.
           </span>
         </p>
       </section>
@@ -897,18 +897,18 @@
             </h2>
             <p>
               <span data-lang="en">
-                All HTML table parsing, repeating card detection, virtual/infinite scroll collection, optional read-only JSON response reading (<code>fetch</code> / <code>XHR</code>), and file exports (clipboard paste for Excel/Sheets, CSV, Excel <code>.xlsx</code>, JSON) run strictly inside your browser.
+                Table parsing, card detection, infinite scroll collection, optional read-only JSON reading (<code>fetch</code> / <code>XHR</code>), and exports (Excel/Sheets paste copy, CSV, Excel <code>.xlsx</code>, JSON) run strictly inside the browser.
               </span>
               <span data-lang="ko">
-                표 읽기, 반복 카드 목록 감지, 가상/무한 스크롤 수집, 선택적 읽기 전용 JSON 응답 정리(<code>fetch</code> / <code>XHR</code>), 내보내기(Excel·구글 시트 바로 붙여넣기 복사, CSV, Excel <code>.xlsx</code>, JSON)는 전부 사용자의 브라우저 내부에서만 실행됩니다.
+                표 읽기, 반복 카드 목록 감지, 가상/무한 스크롤 수집, 선택적 읽기 전용 JSON 정리(<code>fetch</code> / <code>XHR</code>), 내보내기(복사, CSV, Excel <code>.xlsx</code>, JSON) 전체 브라우저 내부 실행.
               </span>
             </p>
             <div class="callout">
               <span data-lang="en">
-                <strong>No backend servers receive your browsing data.</strong> SheetSnap never transmits page contents, visited URLs, form values, cookies, or authorization headers to Overreach or any third party.
+                <strong>Zero backend upload.</strong> Page contents, URLs, form inputs, cookies, and auth headers never leave your device.
               </span>
               <span data-lang="ko">
-                <strong>어떤 백엔드 서버에도 열람 데이터를 보내지 않습니다.</strong> 페이지 본문, 방문 URL, 입력값, 쿠키, 인증 헤더는 Overreach 또는 제3자에게 절대 전송되지 않습니다.
+                <strong>외부 서버 전송 0건.</strong> 페이지 본문, 방문 URL, 입력값, 쿠키, 인증 헤더 외부 전송 없음.
               </span>
             </div>
           </section>
@@ -922,10 +922,10 @@
             </h2>
             <p>
               <span data-lang="en">
-                SheetSnap does not request broad <code>&lt;all_urls&gt;</code> access at install time. Every permission serves one explicit, user-visible purpose.
+                No broad <code>&lt;all_urls&gt;</code> access at install time. Minimum required permissions only.
               </span>
               <span data-lang="ko">
-                SheetSnap은 설치 시 광범위한 <code>&lt;all_urls&gt;</code> 권한을 요구하지 않습니다. 모든 권한은 아래 명시된 단일 목적에만 사용됩니다.
+                설치 시 광범위한 <code>&lt;all_urls&gt;</code> 권한 미요청. 아래 단일 목적 최소 권한만 사용.
               </span>
             </p>
 
@@ -956,40 +956,40 @@
                     <td><code>activeTab</code>, <code>scripting</code></td>
                     <td><span class="scope-pill">Required</span></td>
                     <td>
-                      <span data-lang="en">Runs extraction and element highlighting only on the active tab when you interact with SheetSnap.</span>
-                      <span data-lang="ko">사용자가 SheetSnap을 실행한 현재 탭에서만 표/카드 추출 및 선택 하이라이트를 수행합니다.</span>
+                      <span data-lang="en">Extraction and element highlighting on the active tab only.</span>
+                      <span data-lang="ko">현재 탭 표·카드 추출 및 선택 영역 표시 전용.</span>
                     </td>
                   </tr>
                   <tr>
                     <td><code>sidePanel</code></td>
                     <td><span class="scope-pill">Required</span></td>
                     <td>
-                      <span data-lang="en">Displays the SheetSnap extraction workspace alongside the webpage inside Chrome’s native Side Panel.</span>
-                      <span data-lang="ko">웹페이지 옆 Chrome 기본 사이드패널에 추출·편집 화면을 표시합니다.</span>
+                      <span data-lang="en">Displays the extraction workspace in Chrome’s native Side Panel.</span>
+                      <span data-lang="ko">Chrome 사이드패널 내 추출·편집 화면 표시 전용.</span>
                     </td>
                   </tr>
                   <tr>
                     <td><code>storage</code></td>
                     <td><span class="scope-pill">Required</span></td>
                     <td>
-                      <span data-lang="en">Saves your column/format preferences, language choice, and cached Pro license status locally.</span>
-                      <span data-lang="ko">형식 설정, 언어 선택, 마스킹된 Pro 라이선스 상태를 로컬에 저장합니다.</span>
+                      <span data-lang="en">Stores format settings, language, and masked Pro license status locally.</span>
+                      <span data-lang="ko">형식 설정, 언어, 마스킹된 Pro 상태 로컬 저장 전용.</span>
                     </td>
                   </tr>
                   <tr>
                     <td><code>https://*/*</code>, <code>http://*/*</code></td>
                     <td><span class="scope-pill opt">Optional</span></td>
                     <td>
-                      <span data-lang="en">Requested <strong>only if you opt in</strong> to Multi-Page reload resume, reload-safe JSON capture, Tab Following, or embedding thumbnails inside Excel <code>.xlsx</code>.</span>
-                      <span data-lang="ko"><strong>사용자가 직접 허용할 때만</strong> 요청됩니다. 다중 페이지 리로드 이어 수집, 새로고침 후 JSON 감지, 탭 연동, Excel <code>.xlsx</code> 사진 삽입에 사용됩니다.</span>
+                      <span data-lang="en"><strong>Opt-in only.</strong> Multi-page reload resume, reload-safe JSON capture, tab following, and embedded Excel <code>.xlsx</code> thumbnails.</span>
+                      <span data-lang="ko"><strong>직접 허용 시에만 요청.</strong> 다중 페이지 이어 수집, 새로고침 후 JSON 감지, 탭 연동, Excel <code>.xlsx</code> 사진 삽입 전용.</span>
                     </td>
                   </tr>
                   <tr>
                     <td><code>api.polar.sh</code>, <code>api.lemonsqueezy.com</code>, <code>api.gumroad.com</code></td>
                     <td><span class="scope-pill">License API</span></td>
                     <td>
-                      <span data-lang="en">Used exclusively to validate, activate, or deactivate an optional SheetSnap Pro license key over HTTPS.</span>
-                      <span data-lang="ko">SheetSnap Pro 라이선스 키의 활성화·검증·해제를 HTTPS로 통신하는 용도 전용입니다.</span>
+                      <span data-lang="en">HTTPS validation, activation, and deactivation for optional Pro license keys only.</span>
+                      <span data-lang="ko">선택적 Pro 라이선스 키 활성화·검증·해제 HTTPS 통신 전용.</span>
                     </td>
                   </tr>
                 </tbody>
@@ -1006,24 +1006,24 @@
             </h2>
             <p>
               <span data-lang="en">
-                If you purchase SheetSnap Pro ($9 lifetime), payment processing is handled by Polar as Merchant of Record. SheetSnap never sees or stores your card number or billing address.
+                Pro ($9 lifetime) checkout is processed by Polar. SheetSnap never accesses or stores card numbers or billing addresses.
               </span>
               <span data-lang="ko">
-                SheetSnap Pro($9 평생) 결제는 Polar가 안전하게 대행하며, SheetSnap은 카드 번호나 청구 주소를 수집·저장하지 않습니다.
+                Pro($9 평생) 결제 Polar 대행 처리. 카드 번호 및 청구 주소 미수집·미저장.
               </span>
             </p>
             <ul>
               <li>
-                <span data-lang="en">When activating a key, only the license key and an activation/device label are sent over HTTPS to Polar’s public customer portal API (<code>api.polar.sh</code>).</span>
-                <span data-lang="ko">키 활성화 시 라이선스 키와 기기 라벨만 HTTPS로 Polar 공개 고객 포털 API(<code>api.polar.sh</code>)에 전송됩니다.</span>
+                <span data-lang="en">Activation sends only the license key and device label over HTTPS to Polar (<code>api.polar.sh</code>).</span>
+                <span data-lang="ko">활성화 시 라이선스 키 및 기기 라벨만 HTTPS로 Polar(<code>api.polar.sh</code>) 전송.</span>
               </li>
               <li>
-                <span data-lang="en">If you are refunded or revoke a key, periodic revalidation clears local Pro state automatically.</span>
-                <span data-lang="ko">환불 또는 키 철회 시 주기적 재검증을 통해 로컬 Pro 상태가 자동 해제됩니다.</span>
+                <span data-lang="en">Refunded or revoked keys clear local Pro state automatically on revalidation.</span>
+                <span data-lang="ko">환불·철회 시 주기적 재검증으로 로컬 Pro 상태 자동 해제.</span>
               </li>
               <li>
-                <span data-lang="en">Legacy license APIs (<code>api.lemonsqueezy.com</code>, <code>api.gumroad.com</code>) remain supported solely for compatibility with existing provider adapters.</span>
-                <span data-lang="ko"><code>api.lemonsqueezy.com</code>, <code>api.gumroad.com</code> 호스트는 기존 어댑터 호환을 위해서만 유지됩니다.</span>
+                <span data-lang="en"><code>api.lemonsqueezy.com</code> and <code>api.gumroad.com</code> remain for legacy adapter compatibility only.</span>
+                <span data-lang="ko"><code>api.lemonsqueezy.com</code>, <code>api.gumroad.com</code>: 기존 어댑터 호환 유지 전용.</span>
               </li>
             </ul>
           </section>
@@ -1033,22 +1033,22 @@
             <div class="section-index">04 / STORAGE</div>
             <h2>
               <span data-lang="en">Browser Storage &amp; Chrome Sync</span>
-              <span data-lang="ko">브라우저 저장소 및 크롬 동기화</span>
+              <span data-lang="ko">브라우저 저장소 · 크롬 동기화</span>
             </h2>
             <p>
               <span data-lang="en">
-                Preferences and the verified license state (including a masked key such as <code>SNAP-••••-••••-1234</code>) are stored in <code>chrome.storage.local</code>.
+                Preferences and masked license state (e.g. <code>SNAP-••••-••••-1234</code>) are saved in <code>chrome.storage.local</code>.
               </span>
               <span data-lang="ko">
-                사용자 설정과 검증된 라이선스 상태(마스킹된 키 예: <code>SNAP-••••-••••-1234</code>)는 <code>chrome.storage.local</code>에 저장됩니다.
+                사용자 설정 및 마스킹된 라이선스 상태(예: <code>SNAP-••••-••••-1234</code>): <code>chrome.storage.local</code> 저장.
               </span>
             </p>
             <p>
               <span data-lang="en">
-                If you activate a Pro license key, Chrome’s built-in <code>chrome.storage.sync</code> also syncs the key across PCs signed into the same Chrome account so you do not have to re-paste it (still strictly subject to the 3-device limit enforced by Polar).
+                Activated Pro keys sync via Chrome’s built-in <code>chrome.storage.sync</code> across signed-in PCs (enforced 3-device limit on Polar).
               </span>
               <span data-lang="ko">
-                Pro 키를 활성화하면 재입력 번거로움을 줄이기 위해 Chrome 기본 <code>chrome.storage.sync</code>로 같은 크롬 계정에 동기화됩니다(단, 기기 수는 Polar 서버 기준 최대 3대로 제한됩니다).
+                Pro 키 활성화 시 <code>chrome.storage.sync</code> 통해 동일 크롬 계정 기기 자동 동기화 (Polar 서버 기준 최대 3대 제한).
               </span>
             </p>
           </section>
@@ -1062,18 +1062,18 @@
             </h2>
             <p>
               <span data-lang="en">
-                SheetSnap contains no third-party analytics SDKs, no advertising networks, no telemetry beacons, and does not sell or rent any user data.
+                Zero analytics SDKs, ad networks, telemetry beacons, or data resale.
               </span>
               <span data-lang="ko">
-                SheetSnap에는 제3자 분석 SDK, 광고 네트워크, 텔레메트리 비콘이 일절 포함되어 있지 않으며 어떤 사용자 데이터도 판매하거나 공유하지 않습니다.
+                제3자 분석 SDK, 광고 네트워크, 텔레메트리 비콘 없음. 사용자 데이터 판매·공유 없음.
               </span>
             </p>
             <p>
               <span data-lang="en">
-                For privacy questions, refunds (14-day hassle-free policy), or data inquiries, email <a href="mailto:overreach.world@gmail.com" style="color:#171717;text-decoration:underline;text-underline-offset:3px;">overreach.world@gmail.com</a>.
+                Privacy inquiries &amp; 14-day full refunds: <a href="mailto:overreach.world@gmail.com" style="color:#171717;text-decoration:underline;text-underline-offset:3px;">overreach.world@gmail.com</a>.
               </span>
               <span data-lang="ko">
-                개인정보 관련 문의, 14일 환불 요청, 기타 기술 문의는 <a href="mailto:overreach.world@gmail.com" style="color:#171717;text-decoration:underline;text-underline-offset:3px;">overreach.world@gmail.com</a>으로 연락해 주세요.
+                개인정보 문의 및 14일 환불 요청: <a href="mailto:overreach.world@gmail.com" style="color:#171717;text-decoration:underline;text-underline-offset:3px;">overreach.world@gmail.com</a>
               </span>
             </p>
           </section>
@@ -1084,12 +1084,12 @@
       <section class="dark-cta">
         <div>
           <h2>
-            <span data-lang="en">Manage your license or reach out directly.</span>
-            <span data-lang="ko">라이선스 관리 및 문의</span>
+            <span data-lang="en">Manage license or contact support.</span>
+            <span data-lang="ko">라이선스 관리 · 문의</span>
           </h2>
           <p>
-            <span data-lang="en">Use the Polar Customer Portal with your checkout email to view keys, deactivate devices, or download receipts anytime.</span>
-            <span data-lang="ko">결제 이메일로 Polar 고객 포털에 접속하면 키 재확인, 기기 해제, 영수증 발급을 언제든 직접 처리할 수 있습니다.</span>
+            <span data-lang="en">Checkout email login via Polar Portal: recover keys, release devices, download receipts.</span>
+            <span data-lang="ko">결제 이메일로 Polar 포털 접속. 키 재확인, 기기 해제, 영수증 발급 직접 처리.</span>
           </p>
         </div>
         <div class="dark-actions">

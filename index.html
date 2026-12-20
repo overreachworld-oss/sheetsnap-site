@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SheetSnap — Web tables to spreadsheets, without the mess.</title>
+    <title>SheetSnap — Any web table to Excel. One click.</title>
     <meta
       name="description"
-      content="Local-first Chrome extension that copies web tables, card lists, links, and photos straight into Excel, Google Sheets, CSV, or JSON."
+      content="Extract web tables, card lists, photos, and links straight into Excel (.xlsx), CSV, or JSON. 100% local in Chrome."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1330,21 +1330,21 @@
         <div class="hero-top">
           <div class="eyebrow">
             <span class="eyebrow-bar"></span>
-            <span data-lang="en">Chrome Extension · 100% Local in Your Browser</span>
-            <span data-lang="ko">Chrome 확장 프로그램 · 내 PC에서만 작동</span>
+            <span data-lang="en">Chrome Extension · 100% Local</span>
+            <span data-lang="ko">Chrome 확장 프로그램 · 로컬 전용</span>
           </div>
 
           <h1>
-            <span data-lang="en">Web tables to spreadsheets, without the mess.</span>
-            <span data-lang="ko">웹 표와 리스트를, 바로 쓰는 스프레드시트로.</span>
+            <span data-lang="en">Any web table to Excel. One click.</span>
+            <span data-lang="ko">웹페이지 표·목록, 클릭 한 번으로 엑셀 변환.</span>
           </h1>
 
           <p class="lead">
             <span data-lang="en">
-              Automatically detect tables, product/card lists, links, and photos inside Chrome’s Side Panel—then paste straight into Excel/Sheets or save as CSV, Excel (.xlsx) with real photos, or JSON.
+              Stop copy-pasting by hand. Auto-extract tables, card lists, photos, and links into Excel, CSV, or JSON.
             </span>
             <span data-lang="ko">
-              Chrome 사이드패널에서 웹 표와 카드 목록, 링크, 사진까지 자동으로 찾아내 Excel·구글 시트에 바로 붙여넣거나 한글 안 깨지는 CSV, 사진 포함 Excel(.xlsx), JSON으로 저장하세요.
+              복사·붙여넣기 반복 작업 종료. 표·카드 목록·사진·링크 자동 추출, Excel(.xlsx)·CSV·JSON 즉시 저장.
             </span>
           </p>
 
@@ -1355,19 +1355,19 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span data-lang="en">Get SheetSnap Pro — $9</span>
-              <span data-lang="ko">SheetSnap Pro 구매 — $9</span>
+              <span data-lang="en">Get Pro — $9 Lifetime</span>
+              <span data-lang="ko">Pro 구매 — $9 평생</span>
               <span aria-hidden="true">→</span>
             </a>
             <a class="btn-pill btn-pill-secondary" href="#features">
-              <span data-lang="en">See how it works</span>
-              <span data-lang="ko">기능 살펴보기</span>
+              <span data-lang="en">See Capabilities</span>
+              <span data-lang="ko">기능 명세</span>
             </a>
           </div>
 
           <p class="hero-meta">
-            <span data-lang="en">One-time payment · Lifetime license · Up to 3 devices · 14-day refund</span>
-            <span data-lang="ko">1회 결제 평생 이용 · 구독 없음 · 최대 3대 기기 · 14일 환불</span>
+            <span data-lang="en">One-time $9 · No subscription · 3 devices · 14-day refund</span>
+            <span data-lang="ko">1회 결제 평생 이용 · 구독 없음 · 최대 3대 · 14일 환불</span>
           </p>
         </div>
 
@@ -1388,8 +1388,8 @@
           <div class="showcase-grid">
             <div class="dom-pane">
               <div class="pane-label">
-                <span data-lang="en">Detected Card Group</span>
-                <span data-lang="ko">감지된 카드 목록</span>
+                <span data-lang="en">Detected on Page</span>
+                <span data-lang="ko">웹페이지 감지 결과</span>
                 <span class="pane-label-green">3 / 3</span>
               </div>
 
@@ -1447,9 +1447,12 @@
 
             <div class="output-pane">
               <div class="output-head">
-                <span data-lang="en">SheetSnap Output Preview</span>
-                <span data-lang="ko">SheetSnap 추출 미리보기</span>
-                <span>0 #BLOCKED!</span>
+                <span data-lang="en">Excel Output</span>
+                <span data-lang="ko">엑셀 변환 결과</span>
+                <span>
+                  <span data-lang="en">0 Errors</span>
+                  <span data-lang="ko">오류 0건</span>
+                </span>
               </div>
 
               <div class="scroll-hint">
@@ -1526,7 +1529,7 @@
               </div>
 
               <div class="output-panel" id="preview-csv">
-                <pre class="code-view">\uFEFFTitle,Photo,Price,Source
+                <pre class="code-view">Title,Photo,Price,Source
 "Mechanical Keyboard 75","https://cdn.example.com/kb-75.jpg",149000,"https://shop.example.com/p/kb-75"
 "USB-C Studio Dock Pro","https://cdn.example.com/dock.jpg",89500,"https://shop.example.com/p/dock"
 "Desk Lamp Matte Black","https://cdn.example.com/lamp.jpg",62000,"https://shop.example.com/p/lamp"</pre>
@@ -1541,11 +1544,11 @@
               </div>
 
               <div class="output-foot">
-                <span data-lang="en">Processed locally in your browser · Korean-safe CSV</span>
-                <span data-lang="ko">내 브라우저에서만 처리 · 한글 안 깨지는 CSV</span>
+                <span data-lang="en">Local browser only · Unicode-safe CSV</span>
+                <span data-lang="ko">브라우저 로컬 처리 · 한글 깨짐 없음</span>
                 <span style="color:#15803d;">
                   <span data-lang="en">0 bytes uploaded</span>
-                  <span data-lang="ko">외부 전송 없음</span>
+                  <span data-lang="ko">외부 전송 0건</span>
                 </span>
               </div>
             </div>
@@ -1562,12 +1565,12 @@
             <span data-lang="ko">핵심 기능</span>
           </div>
           <h2>
-            <span data-lang="en">Built for real-world pages, not toy demos.</span>
-            <span data-lang="ko">예제 페이지가 아닌, 실제 웹을 기준으로 만들었습니다.</span>
+            <span data-lang="en">Built for real pages. Zero manual cleanup.</span>
+            <span data-lang="ko">반복 수작업 제거. 실무 데이터 추출 기준.</span>
           </h2>
           <p>
-            <span data-lang="en">Everything runs inside Chrome’s Side Panel with zero external servers or brittle scraping scripts.</span>
-            <span data-lang="ko">별도 서버나 복잡한 스크립트 없이 Chrome 사이드패널 안에서 모든 추출·정리를 끝냅니다.</span>
+            <span data-lang="en">No scripts. No external servers. Runs inside Chrome’s Side Panel.</span>
+            <span data-lang="ko">별도 프로그램·코딩 불필요. Chrome 사이드패널 내 즉시 처리.</span>
           </p>
         </div>
 
@@ -1582,17 +1585,17 @@
                 <span class="bento-num">01</span>
               </div>
               <h3 style="margin-top:16px;">
-                <span data-lang="en">Tables &amp; Card Lists Auto-Detected</span>
-                <span data-lang="ko">표 · 카드 목록 자동 감지</span>
+                <span data-lang="en">Tables &amp; Card Grids</span>
+                <span data-lang="ko">표 · 카드 목록 자동 인식</span>
               </h3>
               <p>
-                <span data-lang="en">Finds regular tables and repeating shopping/listing cards automatically—or click any item directly on the page.</span>
-                <span data-lang="ko">일반 표는 물론 쇼핑몰·부동산 같은 반복 카드 목록도 자동으로 찾아내며, 화면에서 직접 눌러 선택할 수도 있습니다.</span>
+                <span data-lang="en">Auto-detects tables and repeating listing cards. Click-to-pick supported.</span>
+                <span data-lang="ko">일반 표, 쇼핑몰·부동산 반복 카드 자동 감지. 화면 직접 클릭 선택 지원.</span>
               </p>
             </div>
             <span class="specimen">
               <span data-lang="en">Auto-detect · Click to pick</span>
-              <span data-lang="ko">자동 찾기 · 직접 눌러 선택</span>
+              <span data-lang="ko">자동 감지 · 직접 선택</span>
             </span>
           </div>
 
@@ -1607,17 +1610,17 @@
                 <span class="bento-num">02</span>
               </div>
               <h3 style="margin-top:16px;">
-                <span data-lang="en">Real Embedded Photos in .xlsx</span>
-                <span data-lang="ko">실제 사진이 담긴 Excel (.xlsx)</span>
+                <span data-lang="en">Embedded Photos in .xlsx</span>
+                <span data-lang="ko">사진 포함 Excel (.xlsx) 저장</span>
               </h3>
               <p>
-                <span data-lang="en">Embeds real thumbnails directly inside the Excel file so photos show up immediately without broken links or errors.</span>
-                <span data-lang="ko">수식 대신 썸네일 사진을 Excel 파일 안에 직접 넣어 오류(#BLOCKED!) 없이 열자마자 사진이 바로 보입니다.</span>
+                <span data-lang="en">Packs real thumbnails inside the Excel file. Opens cleanly with zero #BLOCKED! errors.</span>
+                <span data-lang="ko">썸네일 사진 파일 내부 직접 삽입. 엑셀 실행 시 즉시 표시(#BLOCKED! 없음).</span>
               </p>
             </div>
             <span class="specimen specimen-green">
-              <span data-lang="en">Real photos inside Excel</span>
-              <span data-lang="ko">사진 직접 삽입 · 오류 없음</span>
+              <span data-lang="en">Embedded images · 0 errors</span>
+              <span data-lang="ko">사진 직접 삽입 · 오류 0건</span>
             </span>
           </div>
 
@@ -1631,17 +1634,17 @@
                 <span class="bento-num">03</span>
               </div>
               <h3 style="margin-top:16px;">
-                <span data-lang="en">Auto-Pagination &amp; Infinite Scroll</span>
-                <span data-lang="ko">자동 페이지 이동 · 무한 스크롤</span>
+                <span data-lang="en">Auto-Pagination &amp; Scroll</span>
+                <span data-lang="ko">다중 페이지 · 무한 스크롤 수집</span>
               </h3>
               <p>
-                <span data-lang="en">Auto-detects Next buttons, Load More controls, full reloads, and virtual scroll feeds while skipping duplicate rows.</span>
-                <span data-lang="ko">다음 버튼, 더보기, 일반 페이지 이동, 무한·가상 스크롤 목록을 자동 판별하고 중복을 제거하며 누적합니다.</span>
+                <span data-lang="en">Auto-handles Next buttons, Load More, page reloads, and infinite scroll with duplicate removal.</span>
+                <span data-lang="ko">다음 버튼·더보기·페이지 이동·무한 스크롤 자동 판별. 중복 행 자동 제거.</span>
               </p>
             </div>
             <span class="specimen">
-              <span data-lang="en">Page 1 → 2 → 3 · Auto-skip duplicates</span>
-              <span data-lang="ko">1 → 2 → 3페이지 · 중복 자동 제거</span>
+              <span data-lang="en">Multi-page · Deduplicated</span>
+              <span data-lang="ko">1 → 2 → 3페이지 · 중복 제거</span>
             </span>
           </div>
 
@@ -1655,15 +1658,18 @@
                 <span class="bento-num">04</span>
               </div>
               <h3 style="margin-top:16px;">
-                <span data-lang="en">Single-Screen Column Editor</span>
+                <span data-lang="en">Inline Column Editor</span>
                 <span data-lang="ko">한 화면 열 편집 · 미리보기</span>
               </h3>
               <p>
-                <span data-lang="en">Rename headers inline, drag to reorder, hide empty columns, and verify rows before copying or downloading.</span>
-                <span data-lang="ko">열 이름 수정, 드래그 순서 변경, 빈 열 숨기기, 실시간 미리보기를 탭 전환 없이 한 화면에서 처리합니다.</span>
+                <span data-lang="en">Rename headers, drag to reorder, hide empty columns, and verify rows in one view.</span>
+                <span data-lang="ko">열 이름 수정, 순서 드래그, 빈 열 숨기기, 결과 미리보기 단일 화면 제공.</span>
               </p>
             </div>
-            <span class="specimen">drag · rename · hide empty</span>
+            <span class="specimen">
+              <span data-lang="en">Rename · Reorder · Hide empty</span>
+              <span data-lang="ko">이름 수정 · 순서 변경 · 빈 열 숨김</span>
+            </span>
           </div>
 
           <div class="bento-cell">
@@ -1676,12 +1682,12 @@
                 <span class="bento-num">05</span>
               </div>
               <h3 style="margin-top:16px;">
-                <span data-lang="en">Links, Clean Numbers &amp; Korean-Safe CSV</span>
-                <span data-lang="ko">하이퍼링크 · 숫자 정리 · 한글 CSV</span>
+                <span data-lang="en">Links, Numbers &amp; Clean CSV</span>
+                <span data-lang="ko">링크 유지 · 숫자 정리 · 한글 CSV</span>
               </h3>
               <p>
-                <span data-lang="en">Keeps clickable links in Excel, strips currency symbols into plain numbers for formulas, and saves CSV files that open cleanly in any language.</span>
-                <span data-lang="ko">Excel에서 바로 열리는 링크와 계산하기 쉬운 숫자 정리 기능, 열어도 한글이 깨지지 않는 CSV 저장을 기본 지원합니다.</span>
+                <span data-lang="en">Clickable Excel links, pure numeric prices for formulas, and Unicode-safe CSV.</span>
+                <span data-lang="ko">엑셀 클릭 링크 유지. 통화 기호 제거 후 숫자 변환. 한글 깨짐 없는 CSV 저장.</span>
               </p>
             </div>
             <span class="specimen specimen-green">₩29,900 → 29900</span>
@@ -1696,16 +1702,16 @@
                 <span class="bento-num">06</span>
               </div>
               <h3 style="margin-top:16px;">
-                <span data-lang="en">Advanced: Raw Data Capture (JSON)</span>
-                <span data-lang="ko">고급: 원본 데이터 감지 (JSON)</span>
+                <span data-lang="en">Raw Data Mode (JSON)</span>
+                <span data-lang="ko">원본 데이터 감지 (JSON · 고급)</span>
               </h3>
               <p>
-                <span data-lang="en">Optional mode for sites where tables cannot be picked on screen. Reads page data locally without touching logins or cookies.</span>
-                <span data-lang="ko">화면에서 직접 선택하기 어려운 사이트용 선택 기능입니다. 로그인 정보나 쿠키에는 절대 접근하지 않습니다.</span>
+                <span data-lang="en">Opt-in capture for hard-to-pick sites. Read-only; never touches logins or cookies.</span>
+                <span data-lang="ko">화면 선택 불가 사이트 대응용 선택 기능. 읽기 전용, 쿠키·로그인 미접근.</span>
               </p>
             </div>
             <span class="specimen">
-              <span data-lang="en">Off by default · Local only</span>
+              <span data-lang="en">Opt-in · Read-only</span>
               <span data-lang="ko">기본 꺼짐 · 읽기 전용</span>
             </span>
           </div>
@@ -1718,24 +1724,24 @@
           <div class="dark-grid">
             <div>
               <div class="dark-eyebrow">
-                <span data-lang="en">Privacy Architecture</span>
-                <span data-lang="ko">로컬 보안 설계</span>
+                <span data-lang="en">Local-First Architecture</span>
+                <span data-lang="ko">보안 원칙</span>
               </div>
               <h2 class="dark-title">
-                <span data-lang="en">Your webpage data stays on your machine.</span>
-                <span data-lang="ko">추출한 데이터는 내 PC 밖으로 나가지 않습니다.</span>
+                <span data-lang="en">Zero data uploaded. 100% on your device.</span>
+                <span data-lang="ko">데이터 외부 전송 0건. 100% 내 PC 처리.</span>
               </h2>
               <p class="dark-desc">
                 <span data-lang="en">
-                  SheetSnap ships without analytics SDKs, ad trackers, or remote scraping servers. All parsing and Excel file generation happen locally in your browser. Optional host permissions are requested only when you explicitly turn on multi-page resume or embedded photos.
+                  No remote servers, ads, or trackers. Extraction and Excel export finish inside Chrome. Extra permissions are requested only on explicit opt-in.
                 </span>
                 <span data-lang="ko">
-                  광고·추적 프로그램이나 별도 서버가 없습니다. 표 읽기와 Excel 파일 만들기까지 전부 내 브라우저 안에서만 처리됩니다. 추가 권한도 여러 페이지 이어 수집이나 사진 삽입을 직접 켤 때만 최소한으로 요청합니다.
+                  서버 전송·광고·추적 기능 없음. 추출부터 엑셀 생성까지 브라우저 내부 완료. 추가 권한은 다중 페이지 수집·사진 삽입 사용 시에만 선택 요청.
                 </span>
               </p>
               <a class="btn-dark-outline" href="./privacy.html">
-                <span data-lang="en">Read Privacy Specification</span>
-                <span data-lang="ko">개인정보 · 권한 명세서 보기</span>
+                <span data-lang="en">Security &amp; Privacy Spec</span>
+                <span data-lang="ko">보안 · 권한 명세서</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -1744,22 +1750,22 @@
               <div class="metric-row">
                 <span class="metric-val metric-val-green">0 bytes</span>
                 <span class="metric-label">
-                  <span data-lang="en">Scraped data uploaded</span>
-                  <span data-lang="ko">외부로 전송되는 웹 데이터</span>
+                  <span data-lang="en">Data uploaded</span>
+                  <span data-lang="ko">외부 전송 데이터</span>
                 </span>
               </div>
               <div class="metric-row">
                 <span class="metric-val">0</span>
                 <span class="metric-label">
-                  <span data-lang="en">Cookies or auth headers read</span>
-                  <span data-lang="ko">접근하는 쿠키 · 인증 헤더</span>
+                  <span data-lang="en">Cookies / logins read</span>
+                  <span data-lang="ko">쿠키 · 인증 정보 접근</span>
                 </span>
               </div>
               <div class="metric-row">
                 <span class="metric-val">100%</span>
                 <span class="metric-label">
-                  <span data-lang="en">In-browser export engine</span>
-                  <span data-lang="ko">브라우저 내장 변환 엔진</span>
+                  <span data-lang="en">In-browser execution</span>
+                  <span data-lang="ko">브라우저 로컬 처리</span>
                 </span>
               </div>
             </div>
@@ -1776,12 +1782,12 @@
             <span data-lang="ko">요금제</span>
           </div>
           <h2>
-            <span data-lang="en">Pay once. Keep it forever.</span>
-            <span data-lang="ko">구독 없이, 한 번 결제로 평생.</span>
+            <span data-lang="en">No subscription. $9 once, yours forever.</span>
+            <span data-lang="ko">구독 없음. $9 1회 결제 평생 사용.</span>
           </h2>
           <p>
-            <span data-lang="en">Test auto-collect and infinite scroll for free up to 150 rows. Upgrade only if SheetSnap saves you real time.</span>
-            <span data-lang="ko">자동 수집과 무한 스크롤을 150행까지 무료로 써보세요. 실제로 시간이 절약될 때만 업그레이드하세요.</span>
+            <span data-lang="en">Test free up to 150 rows and 3 pages. Upgrade only when it saves you time.</span>
+            <span data-lang="ko">150행·3페이지 무료 체험. 실무 효용 확인 후 업그레이드.</span>
           </p>
         </div>
 
@@ -1803,22 +1809,22 @@
             <ul class="price-list">
               <li>
                 <svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                <span data-lang="en">Copy to Excel/Sheets &amp; CSV up to 150 rows</span>
-                <span data-lang="ko">최대 150행 복사 · CSV 저장 (한글 호환)</span>
+                <span data-lang="en">Excel/Sheets paste copy &amp; CSV (up to 150 rows)</span>
+                <span data-lang="ko">최대 150행 복사 · 한글 CSV 저장</span>
               </li>
               <li>
                 <svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                <span data-lang="en">Auto-collect trial (3 pages / 150 rows)</span>
+                <span data-lang="en">Auto-pagination trial (3 pages / 150 rows)</span>
                 <span data-lang="ko">자동 수집 체험 (3페이지 / 150행)</span>
               </li>
               <li>
                 <svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                <span data-lang="en">Infinite scroll trial up to 150 rows</span>
-                <span data-lang="ko">무한 스크롤 150행 체험</span>
+                <span data-lang="en">Infinite scroll trial (up to 150 rows)</span>
+                <span data-lang="ko">무한 스크롤 수집 체험 (150행)</span>
               </li>
               <li>
                 <svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                <span data-lang="en">Column editor, hyperlinks &amp; number cleanup</span>
+                <span data-lang="en">Column editor, links &amp; number cleanup</span>
                 <span data-lang="ko">열 편집 · 하이퍼링크 · 숫자 정리</span>
               </li>
             </ul>
@@ -1843,22 +1849,22 @@
               <li>
                 <svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
                 <span data-lang="en">Unlimited row extraction &amp; export</span>
-                <span data-lang="ko">행 수 무제한 추출 · 내보내기 (150행 제한 해제)</span>
+                <span data-lang="ko">행 수 무제한 추출 · 내보내기</span>
               </li>
               <li>
                 <svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                <span data-lang="en">Excel (.xlsx) with embedded photos &amp; JSON export</span>
-                <span data-lang="ko">실제 썸네일 사진 삽입 Excel (.xlsx) &amp; JSON 저장</span>
+                <span data-lang="en">Excel (.xlsx) with embedded photos &amp; JSON</span>
+                <span data-lang="ko">사진 포함 Excel(.xlsx) · JSON 저장</span>
               </li>
               <li>
                 <svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                <span data-lang="en">Unlimited pagination, Load More &amp; virtual scroll</span>
-                <span data-lang="ko">여러 페이지 · 더보기 · 무한/가상 스크롤 무제한</span>
+                <span data-lang="en">Unlimited pagination, Load More &amp; infinite scroll</span>
+                <span data-lang="ko">다중 페이지 · 더보기 · 무한 스크롤 무제한</span>
               </li>
               <li>
                 <svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                <span data-lang="en">Read-only API / JSON capture + Chrome Sync</span>
-                <span data-lang="ko">원본 API/JSON 감지 + 크롬 계정 자동 동기화</span>
+                <span data-lang="en">Raw JSON capture · Chrome profile auto-sync</span>
+                <span data-lang="ko">원본 JSON 감지 · 크롬 계정 자동 동기화</span>
               </li>
             </ul>
             <a
@@ -1873,8 +1879,8 @@
               <span aria-hidden="true">→</span>
             </a>
             <div class="price-cta-note">
-              <span data-lang="en">Checkout secured by Polar · Instant license key by email</span>
-              <span data-lang="ko">Polar 안전 결제 · 결제 이메일로 라이선스 키 즉시 발송</span>
+              <span data-lang="en">Secured by Polar · Instant license key via email</span>
+              <span data-lang="ko">Polar 안전 결제 · 결제 이메일로 키 즉시 발송</span>
             </div>
           </div>
         </div>
@@ -1895,8 +1901,8 @@
               <span data-lang="ko">키 찾기 · 기기 관리</span>
             </h3>
             <p>
-              <span data-lang="en">Sign in with your checkout email to recover lost keys, deactivate old PCs, or download receipts.</span>
-              <span data-lang="ko">결제 이메일로 Polar 포털에 접속해 키 재확인, 기기 슬롯 해제, 영수증을 직접 관리할 수 있습니다.</span>
+              <span data-lang="en">Sign in via checkout email. Recover keys, deactivate devices, download receipts.</span>
+              <span data-lang="ko">결제 이메일로 Polar 포털 접속. 키 재확인, 기기 해제, 영수증 발급 직접 처리.</span>
             </p>
             <span class="support-link">polar.sh/overreach/portal →</span>
           </a>
@@ -1904,12 +1910,12 @@
           <div class="support-cell">
             <span class="support-tag">02 / Guarantee</span>
             <h3>
-              <span data-lang="en">14-Day Refund Policy</span>
-              <span data-lang="ko">14일 전액 환불 보장</span>
+              <span data-lang="en">14-Day Full Refund</span>
+              <span data-lang="ko">14일 전액 환불</span>
             </h3>
             <p>
-              <span data-lang="en">If SheetSnap doesn’t fit your workflow, email us within 14 days of purchase for a hassle-free full refund.</span>
-              <span data-lang="ko">구매 후 14일 이내 워크플로우에 맞지 않으면 조건 없이 전액 환불해 드립니다.</span>
+              <span data-lang="en">Full refund within 14 days of purchase. No questions asked.</span>
+              <span data-lang="ko">구매 후 14일 이내 조건 없이 전액 환불 처리.</span>
             </p>
             <span class="mono" style="margin-top:auto;padding-top:6px;font-size:11.5px;color:#737373;">No questions asked</span>
           </div>
@@ -1918,11 +1924,11 @@
             <span class="support-tag">03 / Contact</span>
             <h3>
               <span data-lang="en">Direct Support</span>
-              <span data-lang="ko">고객 지원 문의</span>
+              <span data-lang="ko">이메일 지원</span>
             </h3>
             <p>
-              <span data-lang="en">Report a tricky site layout, request a refund, or ask about license activation directly.</span>
-              <span data-lang="ko">추출이 까다로운 사이트 제보, 환불 요청, 라이선스 문의는 이메일로 바로 연락해 주세요.</span>
+              <span data-lang="en">Site layout reports, refund requests, and license support.</span>
+              <span data-lang="ko">추출 불가 사이트 제보, 환불 요청, 라이선스 문의 접수.</span>
             </p>
             <span class="support-link">overreach.world@gmail.com →</span>
           </a>
