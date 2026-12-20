@@ -3,154 +3,1020 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SheetSnap Privacy Policy</title>
+    <title>SheetSnap — Privacy &amp; Security Specification</title>
+    <meta
+      name="description"
+      content="Privacy policy and Chrome extension permissions specification for SheetSnap. 100% local-first processing with zero scraped data transmission."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
     <style>
+      :root {
+        --ink: #171717;
+        --ink-hover: #262626;
+        --body: #4d4d4d;
+        --mute: #737373;
+        --canvas: #ffffff;
+        --canvas-soft: #fafafa;
+        --surface-subtle: #f5f5f5;
+        --hairline: #ebebeb;
+        --hairline-strong: #d4d4d4;
+        --sheet-green: #15803d;
+        --sheet-green-soft: #f0fdf4;
+        --sheet-green-border: #bbf7d0;
+        --font-sans: "Geist", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-        color: #0f172a;
-        background: #f8fafc;
-        line-height: 1.7;
+        font-family: var(--font-sans);
+        color: var(--ink);
+        background: var(--canvas-soft);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
-      .wrap {
-        max-width: 760px;
-        margin: 0 auto;
-        padding: 40px 20px 64px;
-      }
-      .card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 14px;
-        padding: 32px;
-      }
+
       a {
-        color: #4f46e5;
+        color: inherit;
         text-decoration: none;
+      }
+
+      code,
+      .mono {
+        font-family: var(--font-mono);
+      }
+
+      [data-lang="ko"] {
+        display: none;
+      }
+      body.ko [data-lang="en"] {
+        display: none;
+      }
+      body.ko [data-lang="ko"] {
+        display: revert;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .nav-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+        height: 56px;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-left: 1px solid var(--hairline);
+        border-right: 1px solid var(--hairline);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
         font-weight: 600;
-      }
-      a:hover {
-        text-decoration: underline;
-      }
-      .back {
-        display: inline-block;
-        font-size: 13px;
-        margin-bottom: 18px;
-      }
-      h1 {
-        margin: 0 0 6px;
-        font-size: 28px;
+        font-size: 15px;
         letter-spacing: -0.02em;
       }
-      .updated {
+
+      .brand-meta {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 400;
+        color: var(--mute);
+        padding-left: 9px;
+        border-left: 1px solid var(--hairline);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .nav-link {
         font-size: 13px;
-        color: #64748b;
-        margin: 0 0 24px;
+        font-weight: 500;
+        color: var(--body);
+        padding: 6px 10px;
+        border-radius: 6px;
+        transition: color 0.15s ease, background 0.15s ease;
       }
-      h2 {
-        margin: 28px 0 10px;
-        font-size: 19px;
-        border-bottom: 1px solid #e2e8f0;
-        padding-bottom: 6px;
+
+      .nav-link:hover {
+        color: var(--ink);
+        background: var(--surface-subtle);
       }
-      p,
-      li {
-        font-size: 14px;
-        color: #334155;
+
+      .nav-link.active {
+        color: var(--ink);
+        background: var(--surface-subtle);
       }
-      ol {
-        padding-left: 20px;
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
       }
-      li {
-        margin-bottom: 10px;
+
+      .lang-btn {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        height: 30px;
+        padding: 0 10px;
+        border-radius: 6px;
+        border: 1px solid var(--hairline-strong);
+        background: var(--canvas);
+        color: var(--ink);
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
       }
-      code {
-        background: #f1f5f9;
-        padding: 2px 5px;
-        border-radius: 5px;
-        font-size: 12.5px;
+
+      .lang-btn:hover {
+        background: var(--surface-subtle);
+        border-color: var(--ink);
       }
-      hr {
-        border: 0;
-        border-top: 1px solid #e2e8f0;
-        margin: 30px 0;
+
+      /* Frame */
+      .frame {
+        max-width: 1040px;
+        margin: 0 auto;
+        border-left: 1px solid var(--hairline);
+        border-right: 1px solid var(--hairline);
+        background: var(--canvas);
       }
-      .contact {
-        margin-top: 24px;
+
+      .band {
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      /* Doc Hero */
+      .doc-hero {
+        padding: 56px 32px 44px;
+        background-image:
+          linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--mute);
+        margin-bottom: 22px;
+        transition: color 0.15s ease;
+      }
+
+      .back-link:hover {
+        color: var(--ink);
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--mute);
+        margin-bottom: 14px;
+      }
+
+      .eyebrow-bar {
+        width: 14px;
+        height: 1px;
+        background: #16a34a;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 720px;
+        font-size: clamp(1.9rem, 4vw, 2.75rem);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.035em;
+        color: var(--ink);
+      }
+
+      .lead {
+        margin: 16px 0 0;
+        max-width: 640px;
+        font-size: 15.5px;
+        color: var(--body);
+      }
+
+      /* 4-Cell Summary Strip */
+      .summary-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--hairline);
+      }
+
+      .summary-cell {
+        background: var(--canvas-soft);
+        padding: 20px 24px;
+      }
+
+      .summary-val {
+        font-family: var(--font-mono);
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .summary-val-green {
+        color: var(--sheet-green);
+      }
+
+      .summary-label {
+        margin-top: 4px;
+        font-size: 12px;
+        color: var(--mute);
+      }
+
+      /* 2-Column Docs Layout */
+      .docs-layout {
+        display: grid;
+        grid-template-columns: 230px 1fr;
+        min-height: 480px;
+      }
+
+      .toc {
+        padding: 36px 24px;
+        border-right: 1px solid var(--hairline);
+        background: var(--canvas);
+      }
+
+      .toc-sticky {
+        position: sticky;
+        top: 84px;
+      }
+
+      .toc-title {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--mute);
+        margin-bottom: 12px;
+      }
+
+      .toc-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .toc-list a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        font-size: 13px;
+        color: var(--body);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .toc-list a:hover {
+        background: var(--surface-subtle);
+        color: var(--ink);
+      }
+
+      .toc-num {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        color: var(--mute);
+      }
+
+      .prose {
+        padding: 36px 40px 56px;
+        min-width: 0;
+      }
+
+      .doc-section {
+        max-width: 68ch;
+        scroll-margin-top: 84px;
+        padding-bottom: 36px;
+        margin-bottom: 36px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .doc-section.wide {
+        max-width: none;
+      }
+
+      .doc-section:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .section-index {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--mute);
+        letter-spacing: 0.06em;
+        margin-bottom: 6px;
+      }
+
+      .doc-section h2 {
+        margin: 0 0 12px;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+      }
+
+      .doc-section p {
+        margin: 0 0 12px;
+        font-size: 14.5px;
+        color: var(--body);
+      }
+
+      .doc-section p:last-child {
+        margin-bottom: 0;
+      }
+
+      .doc-section ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+        color: var(--body);
+        font-size: 14.5px;
+      }
+
+      .doc-section li {
+        margin-bottom: 8px;
+      }
+
+      .doc-section code {
+        background: var(--surface-subtle);
+        border: 1px solid var(--hairline);
+        border-radius: 4px;
+        padding: 1px 5px;
+        font-size: 12px;
+        color: var(--ink);
+      }
+
+      .callout {
+        margin-top: 16px;
         padding: 14px 16px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        border: 1px solid var(--sheet-green-border);
+        background: var(--sheet-green-soft);
+        font-size: 13.5px;
+        color: #14532d;
+      }
+
+      /* Permissions Table */
+      .table-wrap {
+        margin-top: 16px;
+        border: 1px solid var(--hairline);
         border-radius: 10px;
+        overflow-x: auto;
+      }
+
+      table.matrix {
+        width: 100%;
+        border-collapse: collapse;
         font-size: 13px;
-        color: #475569;
+        min-width: 560px;
+      }
+
+      table.matrix th,
+      table.matrix td {
+        padding: 12px 14px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      table.matrix tr:last-child td {
+        border-bottom: 0;
+      }
+
+      table.matrix th {
+        background: var(--canvas-soft);
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+
+      table.matrix td {
+        color: var(--body);
+      }
+
+      .scope-pill {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 500;
+        padding: 2px 7px;
+        border-radius: 9999px;
+        border: 1px solid var(--hairline-strong);
+        background: var(--canvas);
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .scope-pill.opt {
+        border-color: var(--sheet-green-border);
+        background: var(--sheet-green-soft);
+        color: var(--sheet-green);
+      }
+
+      /* Dark Callout Footer */
+      .dark-cta {
+        background: var(--ink);
+        color: var(--canvas);
+        padding: 40px 32px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .dark-cta h2 {
+        margin: 0 0 6px;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .dark-cta p {
+        margin: 0;
+        font-size: 13.5px;
+        color: #d4d4d4;
+        max-width: 500px;
+      }
+
+      .dark-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn-white {
+        display: inline-flex;
+        align-items: center;
+        height: 38px;
+        padding: 0 18px;
+        border-radius: 9999px;
+        background: var(--canvas);
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 500;
+        transition: background 0.15s ease;
+      }
+
+      .btn-white:hover {
+        background: #e5e5e5;
+      }
+
+      .btn-outline-dark {
+        display: inline-flex;
+        align-items: center;
+        height: 38px;
+        padding: 0 18px;
+        border-radius: 9999px;
+        border: 1px solid #404040;
+        color: var(--canvas);
+        font-size: 13px;
+        font-weight: 500;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+
+      .btn-outline-dark:hover {
+        border-color: #a3a3a3;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      /* Footer */
+      footer {
+        background: var(--canvas-soft);
+      }
+
+      .footer-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 24px 32px;
+        border-left: 1px solid var(--hairline);
+        border-right: 1px solid var(--hairline);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12.5px;
+        color: var(--mute);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      .footer-links a:hover {
+        color: var(--ink);
+      }
+
+      @media (max-width: 860px) {
+        .nav-links,
+        .brand-meta {
+          display: none;
+        }
+        .summary-strip {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .docs-layout {
+          grid-template-columns: 1fr;
+        }
+        .toc {
+          display: none;
+        }
+        .prose {
+          padding: 28px 24px 40px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .nav-inner {
+          padding: 0 16px;
+        }
+        .doc-hero,
+        .dark-cta,
+        .footer-inner {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+        .summary-strip {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <a class="back" href="./index.html">← Back to SheetSnap</a>
-      <article class="card">
-        <h1>SheetSnap Privacy Policy</h1>
-        <p class="updated">Last updated: 2026-12-20 · Published by Overreach</p>
+    <header>
+      <div class="nav-inner">
+        <a class="brand" href="./index.html">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="24" height="24" rx="5" fill="#171717" />
+            <rect x="4.5" y="4.5" width="6.5" height="6.5" rx="1.4" fill="#FFFFFF" />
+            <rect x="13" y="4.5" width="6.5" height="6.5" rx="1.4" fill="#A3A3A3" />
+            <rect x="4.5" y="13" width="6.5" height="6.5" rx="1.4" fill="#A3A3A3" />
+            <rect x="13" y="13" width="6.5" height="6.5" rx="1.4" fill="#16A34A" />
+          </svg>
+          <span>SheetSnap</span>
+          <span class="brand-meta">by Overreach</span>
+        </a>
 
-        <h2>English</h2>
-        <p>
-          <strong>
-            SheetSnap is built with a 100% local-first architecture. We do not collect, store, sell, or transmit any webpage data you extract.
-          </strong>
-        </p>
-        <ol>
-          <li>
-            <strong>Zero Scraped Data Transmission:</strong> All HTML table parsing, JS card detection, virtual/infinite scroll collection, read-only JSON response interception (<code>fetch</code> / <code>XHR</code>), and TSV/CSV/Excel (<code>.xlsx</code>)/JSON exports run strictly inside your browser. No page content, URLs, cookies, or authentication headers ever leave your device.
-          </li>
-          <li>
-            <strong>Minimum Permissions:</strong>
-            <ul>
-              <li><code>activeTab</code>, <code>scripting</code>, <code>storage</code>, <code>sidePanel</code>: Used only on the active tab to display the Side Panel, extract selected content locally, and store your column/format/license preferences.</li>
-              <li><code>optional_host_permissions</code> (<code>https://*/*</code>, <code>http://*/*</code>): Requested <strong>only if you explicitly opt in</strong> for Multi-Page reload pagination, reload-safe JSON capture, Tab Following, or embedding thumbnails into Excel <code>.xlsx</code>.</li>
-              <li><code>host_permissions</code> (<code>https://api.polar.sh/*</code>, <code>https://api.lemonsqueezy.com/*</code>, <code>https://api.gumroad.com/*</code>): Used solely to verify an optional SheetSnap Pro license key.</li>
-            </ul>
-          </li>
-          <li>
-            <strong>License Verification Data:</strong> If you purchase SheetSnap Pro, only the license key (and extension activation/instance ID) is sent via HTTPS to Polar, Lemon Squeezy, or Gumroad to validate your lifetime license. The verified status and a masked key are cached locally in <code>chrome.storage.local</code>.
-          </li>
-          <li>
-            <strong>No Analytics or Tracking:</strong> SheetSnap contains no ads, no third-party analytics SDKs, and no telemetry beacons.
-          </li>
-        </ol>
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="./index.html">
+            <span data-lang="en">Overview</span>
+            <span data-lang="ko">홈</span>
+          </a>
+          <a class="nav-link" href="./index.html#pricing">
+            <span data-lang="en">Pricing</span>
+            <span data-lang="ko">요금제</span>
+          </a>
+          <a class="nav-link active" href="./privacy.html">
+            <span data-lang="en">Privacy</span>
+            <span data-lang="ko">개인정보</span>
+          </a>
+          <a class="nav-link" href="https://polar.sh/overreach/portal" target="_blank" rel="noopener noreferrer">
+            <span data-lang="en">Portal</span>
+            <span data-lang="ko">키 관리</span>
+          </a>
+        </nav>
 
-        <hr />
-
-        <h2>한국어 (Korean)</h2>
-        <p>
-          <strong>
-            SheetSnap은 100% 로컬 처리 원칙으로 제작되었으며, 사용자가 추출하는 웹페이지 데이터를 절대 외부 서버로 전송하거나 수집·저장하지 않습니다.
-          </strong>
-        </p>
-        <ol>
-          <li>
-            <strong>추출 데이터 외부 전송 0%:</strong> HTML 표 파싱, JS 카드 감지, 가상/무한 스크롤 수집, 읽기 전용 <code>fetch</code>/<code>XHR</code> JSON 감지, TSV/CSV/Excel(<code>.xlsx</code>)/JSON 변환은 모두 사용자의 브라우저 내부에서만 실행됩니다. 페이지 내용, URL, 쿠키, 인증 헤더는 외부로 전송되지 않습니다.
-          </li>
-          <li>
-            <strong>최소 권한 사용:</strong>
-            <ul>
-              <li><code>activeTab</code>, <code>scripting</code>, <code>storage</code>, <code>sidePanel</code>: 현재 탭에서 사이드패널 표시, 로컬 데이터 추출 및 설정 저장에만 사용됩니다.</li>
-              <li><code>optional_host_permissions</code> (<code>https://*/*</code>, <code>http://*/*</code>): 다중 페이지(MPA) 리로드 이어 수집, 새로고침 후 JSON 감지, 탭 전환 연동, Excel <code>.xlsx</code> 사진 삽입 기능을 사용자가 직접 허용할 때만 요청됩니다.</li>
-              <li><code>host_permissions</code> (<code>https://api.polar.sh/*</code>, <code>https://api.lemonsqueezy.com/*</code>, <code>https://api.gumroad.com/*</code>): SheetSnap Pro 평생 라이선스 키 검증 전용입니다.</li>
-            </ul>
-          </li>
-          <li>
-            <strong>라이선스 검증:</strong> Pro 구매자가 라이선스 키를 입력한 경우에만 해당 키(및 활성화 ID)가 HTTPS로 Polar, Lemon Squeezy 또는 Gumroad 검증 API에 전송되며, 결과와 마스킹된 키는 <code>chrome.storage.local</code>에 로컬 캐시됩니다.
-          </li>
-          <li>
-            <strong>추적·광고 없음:</strong> 광고, 분석 SDK, 원격 텔레메트리가 일절 포함되어 있지 않습니다.
-          </li>
-        </ol>
-
-        <div class="contact">
-          <strong>Contact / 문의:</strong>
-          <a href="mailto:overreach.world@gmail.com">overreach.world@gmail.com</a>
+        <div class="nav-right">
+          <button type="button" class="lang-btn" id="langToggle" aria-label="Toggle language">
+            <span data-lang="en">KO</span>
+            <span data-lang="ko">EN</span>
+          </button>
         </div>
-      </article>
-    </div>
+      </div>
+    </header>
+
+    <main class="frame">
+      <!-- Document Hero -->
+      <section class="band doc-hero">
+        <a class="back-link" href="./index.html">
+          <span aria-hidden="true">←</span>
+          <span data-lang="en">Back to SheetSnap</span>
+          <span data-lang="ko">SheetSnap 홈으로</span>
+        </a>
+        <div class="eyebrow">
+          <span class="eyebrow-bar"></span>
+          <span data-lang="en">Security &amp; Privacy Specification · Updated 2026-12-20</span>
+          <span data-lang="ko">보안 · 개인정보 처리 명세서 · 최종 수정 2026-12-20</span>
+        </div>
+        <h1>
+          <span data-lang="en">Zero webpage data leaves your browser.</span>
+          <span data-lang="ko">추출한 웹 데이터는 브라우저 밖으로 나가지 않습니다.</span>
+        </h1>
+        <p class="lead">
+          <span data-lang="en">
+            SheetSnap is built on a 100% local-first architecture. This specification explains exactly what runs on your device, why each Chrome permission exists, and what is sent during optional Pro license verification.
+          </span>
+          <span data-lang="ko">
+            SheetSnap은 100% 로컬 처리 아키텍처로 설계되었습니다. 이 문서는 브라우저 내부에서 어떤 작업이 수행되는지, 각 Chrome 권한이 왜 필요한지, 선택적 Pro 라이선스 검증 시 어떤 데이터만 전송되는지 투명하게 설명합니다.
+          </span>
+        </p>
+      </section>
+
+      <!-- 4-Cell Summary Strip -->
+      <section class="band summary-strip" aria-label="Privacy summary">
+        <div class="summary-cell">
+          <div class="summary-val summary-val-green">0 bytes</div>
+          <div class="summary-label">
+            <span data-lang="en">Scraped data uploaded</span>
+            <span data-lang="ko">외부 전송 웹 데이터</span>
+          </div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-val">Never Read</div>
+          <div class="summary-label">
+            <span data-lang="en">Cookies &amp; auth headers</span>
+            <span data-lang="ko">쿠키 · 인증 헤더</span>
+          </div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-val">None</div>
+          <div class="summary-label">
+            <span data-lang="en">Ads, analytics &amp; trackers</span>
+            <span data-lang="ko">광고 · 분석 · 추적 SDK</span>
+          </div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-val">HTTPS Only</div>
+          <div class="summary-label">
+            <span data-lang="en">Optional Pro key check</span>
+            <span data-lang="ko">선택적 Pro 키 검증</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Docs Layout -->
+      <div class="band docs-layout">
+        <aside class="toc" aria-label="Table of contents">
+          <div class="toc-sticky">
+            <div class="toc-title">
+              <span data-lang="en">On this page</span>
+              <span data-lang="ko">목차</span>
+            </div>
+            <ul class="toc-list">
+              <li>
+                <a href="#local-processing">
+                  <span class="toc-num">01</span>
+                  <span data-lang="en">Local Processing</span>
+                  <span data-lang="ko">로컬 처리 원칙</span>
+                </a>
+              </li>
+              <li>
+                <a href="#permissions">
+                  <span class="toc-num">02</span>
+                  <span data-lang="en">Permissions Matrix</span>
+                  <span data-lang="ko">권한 명세표</span>
+                </a>
+              </li>
+              <li>
+                <a href="#license">
+                  <span class="toc-num">03</span>
+                  <span data-lang="en">License Verification</span>
+                  <span data-lang="ko">라이선스 검증</span>
+                </a>
+              </li>
+              <li>
+                <a href="#storage">
+                  <span class="toc-num">04</span>
+                  <span data-lang="en">Storage &amp; Sync</span>
+                  <span data-lang="ko">로컬 저장 · 동기화</span>
+                </a>
+              </li>
+              <li>
+                <a href="#contact">
+                  <span class="toc-num">05</span>
+                  <span data-lang="en">Tracking &amp; Contact</span>
+                  <span data-lang="ko">추적 없음 · 문의</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="prose">
+          <!-- 01 -->
+          <section class="doc-section" id="local-processing">
+            <div class="section-index">01 / LOCAL-FIRST</div>
+            <h2>
+              <span data-lang="en">Zero Scraped Data Transmission</span>
+              <span data-lang="ko">추출 데이터 외부 전송 0%</span>
+            </h2>
+            <p>
+              <span data-lang="en">
+                All HTML table parsing, repeating JS card detection, virtual/infinite scroll collection, optional read-only JSON response flattening (<code>fetch</code> / <code>XHR</code>), and file generation (TSV, UTF-8 BOM CSV, Excel <code>.xlsx</code>, JSON) run strictly inside your browser.
+              </span>
+              <span data-lang="ko">
+                HTML 표 파싱, JS 카드 목록 감지, 가상/무한 스크롤 수집, 선택적 읽기 전용 JSON 응답 평탄화(<code>fetch</code> / <code>XHR</code>), 파일 변환(TSV, UTF-8 BOM CSV, Excel <code>.xlsx</code>, JSON)은 전부 사용자의 브라우저 내부에서만 실행됩니다.
+              </span>
+            </p>
+            <div class="callout">
+              <span data-lang="en">
+                <strong>No backend servers receive your browsing data.</strong> SheetSnap never transmits page contents, visited URLs, form values, cookies, or authorization headers to Overreach or any third party.
+              </span>
+              <span data-lang="ko">
+                <strong>어떤 백엔드 서버에도 열람 데이터를 보내지 않습니다.</strong> 페이지 본문, 방문 URL, 입력값, 쿠키, 인증 헤더는 Overreach 또는 제3자에게 절대 전송되지 않습니다.
+              </span>
+            </div>
+          </section>
+
+          <!-- 02 -->
+          <section class="doc-section wide" id="permissions">
+            <div class="section-index">02 / LEAST PRIVILEGE</div>
+            <h2>
+              <span data-lang="en">Chrome Permissions Matrix</span>
+              <span data-lang="ko">Chrome 확장 권한 명세표</span>
+            </h2>
+            <p>
+              <span data-lang="en">
+                SheetSnap does not request broad <code>&lt;all_urls&gt;</code> access at install time. Every permission serves one explicit, user-visible purpose.
+              </span>
+              <span data-lang="ko">
+                SheetSnap은 설치 시 광범위한 <code>&lt;all_urls&gt;</code> 권한을 요구하지 않습니다. 모든 권한은 아래 명시된 단일 목적에만 사용됩니다.
+              </span>
+            </p>
+
+            <div class="table-wrap">
+              <table class="matrix">
+                <thead>
+                  <tr>
+                    <th>
+                      <span data-lang="en">Permission</span>
+                      <span data-lang="ko">권한</span>
+                    </th>
+                    <th>
+                      <span data-lang="en">Type</span>
+                      <span data-lang="ko">구분</span>
+                    </th>
+                    <th>
+                      <span data-lang="en">Purpose</span>
+                      <span data-lang="ko">사용 목적</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>activeTab</code>, <code>scripting</code></td>
+                    <td><span class="scope-pill">Required</span></td>
+                    <td>
+                      <span data-lang="en">Runs extraction and element highlighting only on the active tab when you interact with SheetSnap.</span>
+                      <span data-lang="ko">사용자가 SheetSnap을 실행한 현재 탭에서만 표/카드 추출 및 선택 하이라이트를 수행합니다.</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>sidePanel</code></td>
+                    <td><span class="scope-pill">Required</span></td>
+                    <td>
+                      <span data-lang="en">Displays the SheetSnap extraction workspace alongside the webpage inside Chrome’s native Side Panel.</span>
+                      <span data-lang="ko">웹페이지 옆 Chrome 기본 사이드패널에 추출·편집 화면을 표시합니다.</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>storage</code></td>
+                    <td><span class="scope-pill">Required</span></td>
+                    <td>
+                      <span data-lang="en">Saves your column/format preferences, language choice, and cached Pro license status locally.</span>
+                      <span data-lang="ko">형식 설정, 언어 선택, 마스킹된 Pro 라이선스 상태를 로컬에 저장합니다.</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>https://*/*</code>, <code>http://*/*</code></td>
+                    <td><span class="scope-pill opt">Optional</span></td>
+                    <td>
+                      <span data-lang="en">Requested <strong>only if you opt in</strong> to Multi-Page reload resume, reload-safe JSON capture, Tab Following, or embedding thumbnails inside Excel <code>.xlsx</code>.</span>
+                      <span data-lang="ko"><strong>사용자가 직접 허용할 때만</strong> 요청됩니다. 다중 페이지 리로드 이어 수집, 새로고침 후 JSON 감지, 탭 연동, Excel <code>.xlsx</code> 사진 삽입에 사용됩니다.</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><code>api.polar.sh</code>, <code>api.lemonsqueezy.com</code>, <code>api.gumroad.com</code></td>
+                    <td><span class="scope-pill">License API</span></td>
+                    <td>
+                      <span data-lang="en">Used exclusively to validate, activate, or deactivate an optional SheetSnap Pro license key over HTTPS.</span>
+                      <span data-lang="ko">SheetSnap Pro 라이선스 키의 활성화·검증·해제를 HTTPS로 통신하는 용도 전용입니다.</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 03 -->
+          <section class="doc-section" id="license">
+            <div class="section-index">03 / LICENSING</div>
+            <h2>
+              <span data-lang="en">License Verification Data</span>
+              <span data-lang="ko">라이선스 검증 시 전송 정보</span>
+            </h2>
+            <p>
+              <span data-lang="en">
+                If you purchase SheetSnap Pro ($9 lifetime), payment processing is handled by Polar as Merchant of Record. SheetSnap never sees or stores your card number or billing address.
+              </span>
+              <span data-lang="ko">
+                SheetSnap Pro($9 평생) 결제는 Polar가 안전하게 대행하며, SheetSnap은 카드 번호나 청구 주소를 수집·저장하지 않습니다.
+              </span>
+            </p>
+            <ul>
+              <li>
+                <span data-lang="en">When activating a key, only the license key and an activation/device label are sent over HTTPS to Polar’s public customer portal API (<code>api.polar.sh</code>).</span>
+                <span data-lang="ko">키 활성화 시 라이선스 키와 기기 라벨만 HTTPS로 Polar 공개 고객 포털 API(<code>api.polar.sh</code>)에 전송됩니다.</span>
+              </li>
+              <li>
+                <span data-lang="en">If you are refunded or revoke a key, periodic revalidation clears local Pro state automatically.</span>
+                <span data-lang="ko">환불 또는 키 철회 시 주기적 재검증을 통해 로컬 Pro 상태가 자동 해제됩니다.</span>
+              </li>
+              <li>
+                <span data-lang="en">Legacy license APIs (<code>api.lemonsqueezy.com</code>, <code>api.gumroad.com</code>) remain supported solely for compatibility with existing provider adapters.</span>
+                <span data-lang="ko"><code>api.lemonsqueezy.com</code>, <code>api.gumroad.com</code> 호스트는 기존 어댑터 호환을 위해서만 유지됩니다.</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- 04 -->
+          <section class="doc-section" id="storage">
+            <div class="section-index">04 / STORAGE</div>
+            <h2>
+              <span data-lang="en">Browser Storage &amp; Chrome Sync</span>
+              <span data-lang="ko">브라우저 저장소 및 크롬 동기화</span>
+            </h2>
+            <p>
+              <span data-lang="en">
+                Preferences and the verified license state (including a masked key such as <code>SNAP-••••-••••-1234</code>) are stored in <code>chrome.storage.local</code>.
+              </span>
+              <span data-lang="ko">
+                사용자 설정과 검증된 라이선스 상태(마스킹된 키 예: <code>SNAP-••••-••••-1234</code>)는 <code>chrome.storage.local</code>에 저장됩니다.
+              </span>
+            </p>
+            <p>
+              <span data-lang="en">
+                If you activate a Pro license key, Chrome’s built-in <code>chrome.storage.sync</code> also syncs the key across PCs signed into the same Chrome account so you do not have to re-paste it (still strictly subject to the 3-device limit enforced by Polar).
+              </span>
+              <span data-lang="ko">
+                Pro 키를 활성화하면 재입력 번거로움을 줄이기 위해 Chrome 기본 <code>chrome.storage.sync</code>로 같은 크롬 계정에 동기화됩니다(단, 기기 수는 Polar 서버 기준 최대 3대로 제한됩니다).
+              </span>
+            </p>
+          </section>
+
+          <!-- 05 -->
+          <section class="doc-section" id="contact">
+            <div class="section-index">05 / TRANSPARENCY</div>
+            <h2>
+              <span data-lang="en">No Tracking, Ads, or Data Sales</span>
+              <span data-lang="ko">추적 · 광고 · 데이터 판매 없음</span>
+            </h2>
+            <p>
+              <span data-lang="en">
+                SheetSnap contains no third-party analytics SDKs, no advertising networks, no telemetry beacons, and does not sell or rent any user data.
+              </span>
+              <span data-lang="ko">
+                SheetSnap에는 제3자 분석 SDK, 광고 네트워크, 텔레메트리 비콘이 일절 포함되어 있지 않으며 어떤 사용자 데이터도 판매하거나 공유하지 않습니다.
+              </span>
+            </p>
+            <p>
+              <span data-lang="en">
+                For privacy questions, refunds (14-day hassle-free policy), or data inquiries, email <a href="mailto:overreach.world@gmail.com" style="color:#171717;text-decoration:underline;text-underline-offset:3px;">overreach.world@gmail.com</a>.
+              </span>
+              <span data-lang="ko">
+                개인정보 관련 문의, 14일 환불 요청, 기타 기술 문의는 <a href="mailto:overreach.world@gmail.com" style="color:#171717;text-decoration:underline;text-underline-offset:3px;">overreach.world@gmail.com</a>으로 연락해 주세요.
+              </span>
+            </p>
+          </section>
+        </article>
+      </div>
+
+      <!-- Dark Contact Callout -->
+      <section class="dark-cta">
+        <div>
+          <h2>
+            <span data-lang="en">Manage your license or reach out directly.</span>
+            <span data-lang="ko">라이선스 관리 및 문의</span>
+          </h2>
+          <p>
+            <span data-lang="en">Use the Polar Customer Portal with your checkout email to view keys, deactivate devices, or download receipts anytime.</span>
+            <span data-lang="ko">결제 이메일로 Polar 고객 포털에 접속하면 키 재확인, 기기 해제, 영수증 발급을 언제든 직접 처리할 수 있습니다.</span>
+          </p>
+        </div>
+        <div class="dark-actions">
+          <a class="btn-white" href="https://polar.sh/overreach/portal" target="_blank" rel="noopener noreferrer">
+            <span data-lang="en">Open License Portal →</span>
+            <span data-lang="ko">키 관리 포털 열기 →</span>
+          </a>
+          <a class="btn-outline-dark" href="mailto:overreach.world@gmail.com">overreach.world@gmail.com</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>© 2026 Overreach · SheetSnap</span>
+        <div class="footer-links">
+          <a href="./index.html">
+            <span data-lang="en">Overview</span>
+            <span data-lang="ko">홈</span>
+          </a>
+          <a href="https://polar.sh/overreach/portal" target="_blank" rel="noopener noreferrer">
+            <span data-lang="en">License Portal</span>
+            <span data-lang="ko">키 관리 포털</span>
+          </a>
+          <a href="mailto:overreach.world@gmail.com">
+            <span data-lang="en">Contact</span>
+            <span data-lang="ko">문의하기</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var LANG_KEY = 'sheetsnap_site_lang';
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = params.get('lang');
+        var saved = null;
+        try {
+          saved = localStorage.getItem(LANG_KEY);
+        } catch (e) {}
+
+        function applyLang(lang) {
+          var isKo = lang === 'ko';
+          document.body.classList.toggle('ko', isKo);
+          document.documentElement.lang = isKo ? 'ko' : 'en';
+        }
+
+        if (urlLang === 'ko' || urlLang === 'en') {
+          applyLang(urlLang);
+        } else if (saved === 'ko' || saved === 'en') {
+          applyLang(saved);
+        } else if ((navigator.language || '').toLowerCase().indexOf('ko') === 0) {
+          applyLang('ko');
+        }
+
+        var btn = document.getElementById('langToggle');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var next = document.body.classList.contains('ko') ? 'en' : 'ko';
+            applyLang(next);
+            try {
+              localStorage.setItem(LANG_KEY, next);
+            } catch (e) {}
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
