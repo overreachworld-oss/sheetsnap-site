@@ -47,6 +47,7 @@
 
       html {
         scroll-behavior: smooth;
+        overflow-x: clip;
       }
 
       body {
@@ -57,6 +58,21 @@
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
+        overflow-x: clip;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body.ko h1,
+      body.ko h2,
+      body.ko h3,
+      body.ko p,
+      body.ko li {
+        word-break: keep-all;
+        overflow-wrap: break-word;
+      }
+
+      section[id] {
+        scroll-margin-top: 64px;
       }
 
       a {
@@ -163,6 +179,8 @@
         font-size: 15px;
         letter-spacing: -0.02em;
         color: var(--ink);
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .brand-meta {
@@ -198,6 +216,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
+        flex-shrink: 0;
       }
 
       .lang-btn {
@@ -537,6 +556,18 @@
         display: none;
         flex: 1;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .scroll-hint {
+        display: none;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--mute);
+        padding: 6px 14px;
+        border-bottom: 1px solid var(--hairline);
+        background: var(--canvas-soft);
+        text-align: right;
       }
 
       .output-panel.active {
@@ -1028,6 +1059,19 @@
       }
 
       /* Responsive */
+      @media (max-width: 1040px) {
+        .frame,
+        .nav-inner,
+        .footer-inner {
+          border-left: 0;
+          border-right: 0;
+        }
+        .crosshair::before,
+        .crosshair::after {
+          display: none;
+        }
+      }
+
       @media (max-width: 860px) {
         .nav-links,
         .brand-meta {
@@ -1054,32 +1098,172 @@
         }
       }
 
-      @media (max-width: 560px) {
+      @media (max-width: 600px) {
         .nav-inner {
           padding: 0 16px;
+          gap: 10px;
+          height: 54px;
+        }
+        .lang-btn {
+          height: 32px;
+          padding: 0 9px;
+        }
+        .nav-cta {
+          height: 32px;
+          padding: 0 11px;
         }
         .hero {
-          padding: 48px 16px 40px;
+          padding: 44px 16px 36px;
+          background-size: 36px 36px;
         }
-        .section-head,
-        .dark-band-inner,
-        .price-col,
-        .footer-inner {
-          padding-left: 20px;
-          padding-right: 20px;
+        .eyebrow {
+          font-size: 10px;
+          letter-spacing: 0.05em;
+          margin-bottom: 16px;
+        }
+        h1 {
+          font-size: clamp(1.75rem, 7.2vw, 2.3rem);
+          line-height: 1.14;
+          letter-spacing: -0.03em;
+        }
+        .lead {
+          font-size: 14.5px;
+          line-height: 1.62;
+          margin-top: 14px;
+        }
+        .hero-actions {
+          margin-top: 22px;
+          flex-direction: column;
+          width: 100%;
+          gap: 10px;
+        }
+        .hero-actions .btn-pill {
+          width: 100%;
+          min-height: 46px;
+        }
+        .hero-meta {
+          font-size: 10.5px;
+          line-height: 1.5;
+        }
+        .showcase {
+          margin-top: 32px;
+          border-radius: 10px;
+        }
+        .showcase-bar {
+          padding: 10px;
+        }
+        .window-dots,
+        .showcase-url {
+          display: none;
+        }
+        .showcase-tabs {
+          width: 100%;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .tab-btn {
+          min-height: 34px;
+          font-size: 11px;
+          text-align: center;
+          padding: 4px 6px;
+        }
+        .dom-pane {
+          padding: 14px 12px;
+        }
+        .dom-card {
+          padding: 9px 10px;
+        }
+        .scroll-hint {
+          display: block;
+        }
+        .code-view {
+          font-size: 11px;
+          padding: 14px 12px;
+        }
+        .output-head {
+          padding: 9px 12px;
+          font-size: 9.5px;
+        }
+        .output-foot {
+          padding: 8px 12px;
+          font-size: 9.5px;
+        }
+        .section-head {
+          padding: 40px 18px 24px;
+        }
+        .section-head h2 {
+          font-size: 1.45rem;
+        }
+        .section-head p {
+          font-size: 14px;
         }
         .bento-grid {
           grid-template-columns: 1fr;
         }
-        .showcase-bar {
-          flex-wrap: wrap;
+        .bento-cell {
+          padding: 22px 18px;
+          gap: 14px;
         }
-        .showcase-url {
-          display: none;
+        .dark-band-inner {
+          padding: 40px 18px;
         }
-        .crosshair::before,
-        .crosshair::after {
-          display: none;
+        .dark-grid {
+          gap: 28px;
+        }
+        .dark-title {
+          font-size: 1.45rem;
+        }
+        .dark-desc {
+          font-size: 14px;
+          margin-bottom: 20px;
+        }
+        .btn-dark-outline {
+          width: 100%;
+          justify-content: center;
+          min-height: 44px;
+        }
+        .metric-row {
+          padding: 15px 16px;
+        }
+        .price-col {
+          padding: 28px 18px;
+        }
+        .price-num {
+          font-size: 36px;
+        }
+        .price-list {
+          font-size: 13.5px;
+          margin: 20px 0 22px;
+        }
+        .price-col-pro .btn-pill {
+          min-height: 46px;
+        }
+        .support-cell {
+          padding: 22px 18px;
+        }
+        .footer-inner {
+          padding: 20px 18px;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+        .footer-links {
+          gap: 10px 16px;
+        }
+      }
+
+      @media (max-width: 390px) {
+        .metric-row {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
+        }
+        .metric-label {
+          text-align: left;
+        }
+        .nav-cta {
+          font-size: 11px;
+          padding: 0 9px;
         }
       }
     </style>
@@ -1266,6 +1450,11 @@
                 <span data-lang="en">SheetSnap Output Preview</span>
                 <span data-lang="ko">SheetSnap 추출 미리보기</span>
                 <span>0 #BLOCKED!</span>
+              </div>
+
+              <div class="scroll-hint">
+                <span data-lang="en">← swipe table →</span>
+                <span data-lang="ko">← 좌우로 스크롤 →</span>
               </div>
 
               <div class="output-panel active" id="preview-xlsx">

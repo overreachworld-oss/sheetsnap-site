@@ -44,6 +44,7 @@
 
       html {
         scroll-behavior: smooth;
+        overflow-x: clip;
       }
 
       body {
@@ -54,6 +55,17 @@
         line-height: 1.65;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
+        overflow-x: clip;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body.ko h1,
+      body.ko h2,
+      body.ko p,
+      body.ko li,
+      body.ko td {
+        word-break: keep-all;
+        overflow-wrap: break-word;
       }
 
       a {
@@ -409,12 +421,52 @@
         color: #14532d;
       }
 
+      /* Mobile TOC (shown only when sidebar TOC is hidden) */
+      .mobile-toc {
+        display: none;
+        border-bottom: 1px solid var(--hairline);
+        background: var(--canvas-soft);
+      }
+      .mobile-toc summary {
+        list-style: none;
+        padding: 13px 20px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+      .mobile-toc summary::-webkit-details-marker {
+        display: none;
+      }
+      .mobile-toc[open] summary {
+        border-bottom: 1px solid var(--hairline);
+      }
+      .mobile-toc .toc-list {
+        padding: 10px 16px 14px;
+      }
+
+      .table-scroll-hint {
+        display: none;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--mute);
+        margin-top: 10px;
+        text-align: right;
+      }
+
       /* Permissions Table */
       .table-wrap {
-        margin-top: 16px;
+        margin-top: 8px;
         border: 1px solid var(--hairline);
         border-radius: 10px;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
       }
 
       table.matrix {
@@ -566,6 +618,15 @@
         color: var(--ink);
       }
 
+      @media (max-width: 1040px) {
+        .frame,
+        .nav-inner,
+        .footer-inner {
+          border-left: 0;
+          border-right: 0;
+        }
+      }
+
       @media (max-width: 860px) {
         .nav-links,
         .brand-meta {
@@ -580,21 +641,79 @@
         .toc {
           display: none;
         }
+        .mobile-toc {
+          display: block;
+        }
         .prose {
           padding: 28px 24px 40px;
         }
       }
 
-      @media (max-width: 560px) {
+      @media (max-width: 600px) {
         .nav-inner {
           padding: 0 16px;
+          height: 54px;
         }
-        .doc-hero,
-        .dark-cta,
+        .lang-btn {
+          height: 32px;
+        }
+        .doc-hero {
+          padding: 36px 18px 30px;
+        }
+        h1 {
+          font-size: clamp(1.6rem, 6.8vw, 2.1rem);
+          line-height: 1.15;
+        }
+        .lead {
+          font-size: 14.5px;
+        }
+        .summary-strip {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .summary-cell {
+          padding: 16px 16px;
+        }
+        .summary-val {
+          font-size: 13.5px;
+        }
+        .prose {
+          padding: 24px 18px 36px;
+        }
+        .doc-section {
+          padding-bottom: 28px;
+          margin-bottom: 28px;
+        }
+        .doc-section h2 {
+          font-size: 18px;
+        }
+        .doc-section p,
+        .doc-section li {
+          font-size: 14px;
+        }
+        .table-scroll-hint {
+          display: block;
+        }
+        .dark-cta {
+          padding: 32px 18px;
+        }
+        .dark-actions {
+          width: 100%;
+          flex-direction: column;
+        }
+        .btn-white,
+        .btn-outline-dark {
+          width: 100%;
+          justify-content: center;
+          min-height: 44px;
+        }
         .footer-inner {
-          padding-left: 20px;
-          padding-right: 20px;
+          padding: 20px 18px;
+          flex-direction: column;
+          align-items: flex-start;
         }
+      }
+
+      @media (max-width: 390px) {
         .summary-strip {
           grid-template-columns: 1fr;
         }
@@ -705,6 +824,23 @@
 
       <!-- Editorial Docs Layout -->
       <div class="band docs-layout">
+        <details class="mobile-toc">
+          <summary>
+            <span>
+              <span data-lang="en">On this page</span>
+              <span data-lang="ko">목차 보기</span>
+            </span>
+            <span aria-hidden="true">+</span>
+          </summary>
+          <ul class="toc-list">
+            <li><a href="#local-processing"><span class="toc-num">01</span><span data-lang="en">Local Processing</span><span data-lang="ko">로컬 처리 원칙</span></a></li>
+            <li><a href="#permissions"><span class="toc-num">02</span><span data-lang="en">Permissions Matrix</span><span data-lang="ko">권한 명세표</span></a></li>
+            <li><a href="#license"><span class="toc-num">03</span><span data-lang="en">License Verification</span><span data-lang="ko">라이선스 검증</span></a></li>
+            <li><a href="#storage"><span class="toc-num">04</span><span data-lang="en">Storage &amp; Sync</span><span data-lang="ko">로컬 저장 · 동기화</span></a></li>
+            <li><a href="#contact"><span class="toc-num">05</span><span data-lang="en">Tracking &amp; Contact</span><span data-lang="ko">추적 없음 · 문의</span></a></li>
+          </ul>
+        </details>
+
         <aside class="toc" aria-label="Table of contents">
           <div class="toc-sticky">
             <div class="toc-title">
@@ -793,6 +929,10 @@
               </span>
             </p>
 
+            <div class="table-scroll-hint">
+              <span data-lang="en">← swipe table →</span>
+              <span data-lang="ko">← 좌우로 스크롤 →</span>
+            </div>
             <div class="table-wrap">
               <table class="matrix">
                 <thead>
