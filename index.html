@@ -6,7 +6,7 @@
     <title>SheetSnap — Web tables to spreadsheets, without the mess.</title>
     <meta
       name="description"
-      content="Local-first Chrome extension that extracts HTML tables, repeating JS card lists, links, and images into clean TSV, UTF-8 BOM CSV, Excel (.xlsx with embedded photos), and JSON."
+      content="Local-first Chrome extension that copies web tables, card lists, links, and photos straight into Excel, Google Sheets, CSV, or JSON."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1330,8 +1330,8 @@
         <div class="hero-top">
           <div class="eyebrow">
             <span class="eyebrow-bar"></span>
-            <span data-lang="en">Chrome Extension · Local-First · MV3</span>
-            <span data-lang="ko">Chrome 확장 프로그램 · 100% 로컬 · MV3</span>
+            <span data-lang="en">Chrome Extension · 100% Local in Your Browser</span>
+            <span data-lang="ko">Chrome 확장 프로그램 · 내 PC에서만 작동</span>
           </div>
 
           <h1>
@@ -1341,10 +1341,10 @@
 
           <p class="lead">
             <span data-lang="en">
-              Detect HTML tables, repeating JS card lists, links, and photos inside Chrome’s Side Panel—then export clean TSV, UTF-8 CSV, Excel (.xlsx) with real embedded thumbnails, or JSON.
+              Automatically detect tables, product/card lists, links, and photos inside Chrome’s Side Panel—then paste straight into Excel/Sheets or save as CSV, Excel (.xlsx) with real photos, or JSON.
             </span>
             <span data-lang="ko">
-              Chrome 사이드패널에서 HTML 표와 반복 카드 목록, 링크, 이미지까지 자동 감지해 TSV, 한글 호환 CSV(UTF-8 BOM), 실제 사진이 담긴 Excel(.xlsx), JSON으로 즉시 내보냅니다.
+              Chrome 사이드패널에서 웹 표와 카드 목록, 링크, 사진까지 자동으로 찾아내 Excel·구글 시트에 바로 붙여넣거나 한글 안 깨지는 CSV, 사진 포함 Excel(.xlsx), JSON으로 저장하세요.
             </span>
           </p>
 
@@ -1541,8 +1541,12 @@
               </div>
 
               <div class="output-foot">
-                <span>mode: local_browser · encoding: UTF-8 BOM</span>
-                <span style="color:#15803d;">0 bytes uploaded</span>
+                <span data-lang="en">Processed locally in your browser · Korean-safe CSV</span>
+                <span data-lang="ko">내 브라우저에서만 처리 · 한글 안 깨지는 CSV</span>
+                <span style="color:#15803d;">
+                  <span data-lang="en">0 bytes uploaded</span>
+                  <span data-lang="ko">외부 전송 없음</span>
+                </span>
               </div>
             </div>
           </div>
@@ -1578,15 +1582,18 @@
                 <span class="bento-num">01</span>
               </div>
               <h3 style="margin-top:16px;">
-                <span data-lang="en">HTML Tables &amp; JS Card Grids</span>
-                <span data-lang="ko">HTML 표 · JS 카드 목록 감지</span>
+                <span data-lang="en">Tables &amp; Card Lists Auto-Detected</span>
+                <span data-lang="ko">표 · 카드 목록 자동 감지</span>
               </h3>
               <p>
-                <span data-lang="en">Finds semantic tables, ARIA grids, and repeating React/Next.js cards even when CSS class names are hashed.</span>
-                <span data-lang="ko">HTML 표와 ARIA 그리드는 물론, 클래스명이 난수화된 React/JS 반복 카드도 구조 기반으로 자동 인식합니다.</span>
+                <span data-lang="en">Finds regular tables and repeating shopping/listing cards automatically—or click any item directly on the page.</span>
+                <span data-lang="ko">일반 표는 물론 쇼핑몰·부동산 같은 반복 카드 목록도 자동으로 찾아내며, 화면에서 직접 눌러 선택할 수도 있습니다.</span>
               </p>
             </div>
-            <span class="specimen">&lt;table&gt; · [role="grid"] · DOM pick</span>
+            <span class="specimen">
+              <span data-lang="en">Auto-detect · Click to pick</span>
+              <span data-lang="ko">자동 찾기 · 직접 눌러 선택</span>
+            </span>
           </div>
 
           <div class="bento-cell">
@@ -1604,11 +1611,14 @@
                 <span data-lang="ko">실제 사진이 담긴 Excel (.xlsx)</span>
               </h3>
               <p>
-                <span data-lang="en">Packs resized JPEG thumbnails directly inside the workbook so desktop Excel displays images cleanly with zero #BLOCKED! errors.</span>
-                <span data-lang="ko">수식 대신 썸네일을 .xlsx 파일 안에 직접 심어 데스크톱 Excel에서도 #BLOCKED! 오류 없이 바로 보입니다.</span>
+                <span data-lang="en">Embeds real thumbnails directly inside the Excel file so photos show up immediately without broken links or errors.</span>
+                <span data-lang="ko">수식 대신 썸네일 사진을 Excel 파일 안에 직접 넣어 오류(#BLOCKED!) 없이 열자마자 사진이 바로 보입니다.</span>
               </p>
             </div>
-            <span class="specimen specimen-green">xl/media/*.jpg · 0 #BLOCKED!</span>
+            <span class="specimen specimen-green">
+              <span data-lang="en">Real photos inside Excel</span>
+              <span data-lang="ko">사진 직접 삽입 · 오류 없음</span>
+            </span>
           </div>
 
           <div class="bento-cell">
@@ -1629,7 +1639,10 @@
                 <span data-lang="ko">다음 버튼, 더보기, 일반 페이지 이동, 무한·가상 스크롤 목록을 자동 판별하고 중복을 제거하며 누적합니다.</span>
               </p>
             </div>
-            <span class="specimen">page 1 → 2 → 3 · dedup ON</span>
+            <span class="specimen">
+              <span data-lang="en">Page 1 → 2 → 3 · Auto-skip duplicates</span>
+              <span data-lang="ko">1 → 2 → 3페이지 · 중복 자동 제거</span>
+            </span>
           </div>
 
           <div class="bento-cell">
@@ -1663,12 +1676,12 @@
                 <span class="bento-num">05</span>
               </div>
               <h3 style="margin-top:16px;">
-                <span data-lang="en">Hyperlinks &amp; Number Cleanup</span>
-                <span data-lang="ko">하이퍼링크 · 숫자 정리 · UTF-8 BOM</span>
+                <span data-lang="en">Links, Clean Numbers &amp; Korean-Safe CSV</span>
+                <span data-lang="ko">하이퍼링크 · 숫자 정리 · 한글 CSV</span>
               </h3>
               <p>
-                <span data-lang="en">Preserves clickable links in Excel, strips currency clutter into true numeric cells, and saves Korean/Unicode-safe CSVs.</span>
-                <span data-lang="ko">클릭 가능한 Excel 하이퍼링크와 숫자 정리 옵션, 한글이 깨지지 않는 UTF-8 BOM CSV를 기본 제공합니다.</span>
+                <span data-lang="en">Keeps clickable links in Excel, strips currency symbols into plain numbers for formulas, and saves CSV files that open cleanly in any language.</span>
+                <span data-lang="ko">Excel에서 바로 열리는 링크와 계산하기 쉬운 숫자 정리 기능, 열어도 한글이 깨지지 않는 CSV 저장을 기본 지원합니다.</span>
               </p>
             </div>
             <span class="specimen specimen-green">₩29,900 → 29900</span>
@@ -1683,15 +1696,18 @@
                 <span class="bento-num">06</span>
               </div>
               <h3 style="margin-top:16px;">
-                <span data-lang="en">Read-Only API / JSON Mode</span>
-                <span data-lang="ko">읽기 전용 API / JSON 감지</span>
+                <span data-lang="en">Advanced: Raw Data Capture (JSON)</span>
+                <span data-lang="ko">고급: 원본 데이터 감지 (JSON)</span>
               </h3>
               <p>
-                <span data-lang="en">Optional advanced mode flattens structured fetch/XHR JSON responses locally—without ever touching cookies or auth headers.</span>
-                <span data-lang="ko">필요할 때만 켜서 fetch/XHR JSON 응답을 로컬에서 평탄화합니다. 쿠키·인증 헤더는 절대 읽지 않습니다.</span>
+                <span data-lang="en">Optional mode for sites where tables cannot be picked on screen. Reads page data locally without touching logins or cookies.</span>
+                <span data-lang="ko">화면에서 직접 선택하기 어려운 사이트용 선택 기능입니다. 로그인 정보나 쿠키에는 절대 접근하지 않습니다.</span>
               </p>
             </div>
-            <span class="specimen">opt-in · read-only · local</span>
+            <span class="specimen">
+              <span data-lang="en">Off by default · Local only</span>
+              <span data-lang="ko">기본 꺼짐 · 읽기 전용</span>
+            </span>
           </div>
         </div>
       </section>
@@ -1714,7 +1730,7 @@
                   SheetSnap ships without analytics SDKs, ad trackers, or remote scraping servers. All parsing and Excel file generation happen locally in your browser. Optional host permissions are requested only when you explicitly turn on multi-page resume or embedded photos.
                 </span>
                 <span data-lang="ko">
-                  광고·추적 SDK나 원격 서버가 없습니다. DOM 파싱과 Excel 파일 생성까지 전부 브라우저 안에서 처리됩니다. 확장 권한도 다중 페이지 이어 수집이나 사진 삽입을 직접 켤 때만 최소한으로 요청합니다.
+                  광고·추적 프로그램이나 별도 서버가 없습니다. 표 읽기와 Excel 파일 만들기까지 전부 내 브라우저 안에서만 처리됩니다. 추가 권한도 여러 페이지 이어 수집이나 사진 삽입을 직접 켤 때만 최소한으로 요청합니다.
                 </span>
               </p>
               <a class="btn-dark-outline" href="./privacy.html">
@@ -1787,8 +1803,8 @@
             <ul class="price-list">
               <li>
                 <svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                <span data-lang="en">TSV copy &amp; UTF-8 BOM CSV up to 150 rows</span>
-                <span data-lang="ko">최대 150행 복사 · CSV (UTF-8 BOM) 저장</span>
+                <span data-lang="en">Copy to Excel/Sheets &amp; CSV up to 150 rows</span>
+                <span data-lang="ko">최대 150행 복사 · CSV 저장 (한글 호환)</span>
               </li>
               <li>
                 <svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
