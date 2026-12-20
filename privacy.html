@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SheetSnap Privacy Policy</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+        color: #0f172a;
+        background: #f8fafc;
+        line-height: 1.7;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 32px;
+      }
+      a {
+        color: #4f46e5;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .back {
+        display: inline-block;
+        font-size: 13px;
+        margin-bottom: 18px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
+      .updated {
+        font-size: 13px;
+        color: #64748b;
+        margin: 0 0 24px;
+      }
+      h2 {
+        margin: 28px 0 10px;
+        font-size: 19px;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 6px;
+      }
+      p,
+      li {
+        font-size: 14px;
+        color: #334155;
+      }
+      ol {
+        padding-left: 20px;
+      }
+      li {
+        margin-bottom: 10px;
+      }
+      code {
+        background: #f1f5f9;
+        padding: 2px 5px;
+        border-radius: 5px;
+        font-size: 12.5px;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid #e2e8f0;
+        margin: 30px 0;
+      }
+      .contact {
+        margin-top: 24px;
+        padding: 14px 16px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: 13px;
+        color: #475569;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="back" href="./index.html">← Back to SheetSnap</a>
+      <article class="card">
+        <h1>SheetSnap Privacy Policy</h1>
+        <p class="updated">Last updated: 2026-12-20 · Published by Overreach</p>
+
+        <h2>English</h2>
+        <p>
+          <strong>
+            SheetSnap is built with a 100% local-first architecture. We do not collect, store, sell, or transmit any webpage data you extract.
+          </strong>
+        </p>
+        <ol>
+          <li>
+            <strong>Zero Scraped Data Transmission:</strong> All HTML table parsing, JS card detection, virtual/infinite scroll collection, read-only JSON response interception (<code>fetch</code> / <code>XHR</code>), and TSV/CSV/Excel (<code>.xlsx</code>)/JSON exports run strictly inside your browser. No page content, URLs, cookies, or authentication headers ever leave your device.
+          </li>
+          <li>
+            <strong>Minimum Permissions:</strong>
+            <ul>
+              <li><code>activeTab</code>, <code>scripting</code>, <code>storage</code>, <code>sidePanel</code>: Used only on the active tab to display the Side Panel, extract selected content locally, and store your column/format/license preferences.</li>
+              <li><code>optional_host_permissions</code> (<code>https://*/*</code>, <code>http://*/*</code>): Requested <strong>only if you explicitly opt in</strong> for Multi-Page reload pagination, reload-safe JSON capture, Tab Following, or embedding thumbnails into Excel <code>.xlsx</code>.</li>
+              <li><code>host_permissions</code> (<code>https://api.polar.sh/*</code>, <code>https://api.lemonsqueezy.com/*</code>, <code>https://api.gumroad.com/*</code>): Used solely to verify an optional SheetSnap Pro license key.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>License Verification Data:</strong> If you purchase SheetSnap Pro, only the license key (and extension activation/instance ID) is sent via HTTPS to Polar, Lemon Squeezy, or Gumroad to validate your lifetime license. The verified status and a masked key are cached locally in <code>chrome.storage.local</code>.
+          </li>
+          <li>
+            <strong>No Analytics or Tracking:</strong> SheetSnap contains no ads, no third-party analytics SDKs, and no telemetry beacons.
+          </li>
+        </ol>
+
+        <hr />
+
+        <h2>한국어 (Korean)</h2>
+        <p>
+          <strong>
+            SheetSnap은 100% 로컬 처리 원칙으로 제작되었으며, 사용자가 추출하는 웹페이지 데이터를 절대 외부 서버로 전송하거나 수집·저장하지 않습니다.
+          </strong>
+        </p>
+        <ol>
+          <li>
+            <strong>추출 데이터 외부 전송 0%:</strong> HTML 표 파싱, JS 카드 감지, 가상/무한 스크롤 수집, 읽기 전용 <code>fetch</code>/<code>XHR</code> JSON 감지, TSV/CSV/Excel(<code>.xlsx</code>)/JSON 변환은 모두 사용자의 브라우저 내부에서만 실행됩니다. 페이지 내용, URL, 쿠키, 인증 헤더는 외부로 전송되지 않습니다.
+          </li>
+          <li>
+            <strong>최소 권한 사용:</strong>
+            <ul>
+              <li><code>activeTab</code>, <code>scripting</code>, <code>storage</code>, <code>sidePanel</code>: 현재 탭에서 사이드패널 표시, 로컬 데이터 추출 및 설정 저장에만 사용됩니다.</li>
+              <li><code>optional_host_permissions</code> (<code>https://*/*</code>, <code>http://*/*</code>): 다중 페이지(MPA) 리로드 이어 수집, 새로고침 후 JSON 감지, 탭 전환 연동, Excel <code>.xlsx</code> 사진 삽입 기능을 사용자가 직접 허용할 때만 요청됩니다.</li>
+              <li><code>host_permissions</code> (<code>https://api.polar.sh/*</code>, <code>https://api.lemonsqueezy.com/*</code>, <code>https://api.gumroad.com/*</code>): SheetSnap Pro 평생 라이선스 키 검증 전용입니다.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>라이선스 검증:</strong> Pro 구매자가 라이선스 키를 입력한 경우에만 해당 키(및 활성화 ID)가 HTTPS로 Polar, Lemon Squeezy 또는 Gumroad 검증 API에 전송되며, 결과와 마스킹된 키는 <code>chrome.storage.local</code>에 로컬 캐시됩니다.
+          </li>
+          <li>
+            <strong>추적·광고 없음:</strong> 광고, 분석 SDK, 원격 텔레메트리가 일절 포함되어 있지 않습니다.
+          </li>
+        </ol>
+
+        <div class="contact">
+          <strong>Contact / 문의:</strong>
+          <a href="mailto:overreach.world@gmail.com">overreach.world@gmail.com</a>
+        </div>
+      </article>
+    </div>
+  </body>
+</html>

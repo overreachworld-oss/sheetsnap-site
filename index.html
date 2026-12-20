@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SheetSnap — Local-First Web Table &amp; List Extractor</title>
+    <meta
+      name="description"
+      content="Extract HTML tables, repeating JS card lists, links, and images into TSV, CSV (UTF-8 BOM), Excel (.xlsx with embedded thumbnails), and JSON. 100% local in your browser."
+    />
+    <style>
+      :root {
+        --indigo: #4f46e5;
+        --indigo-dark: #4338ca;
+        --indigo-soft: #eef2ff;
+        --emerald: #059669;
+        --emerald-soft: #ecfdf5;
+        --slate-900: #0f172a;
+        --slate-700: #334155;
+        --slate-600: #475569;
+        --slate-500: #64748b;
+        --slate-200: #e2e8f0;
+        --slate-100: #f1f5f9;
+        --slate-50: #f8fafc;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+        color: var(--slate-900);
+        background: var(--slate-50);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--slate-200);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+        gap: 12px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 17px;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-sub {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--slate-500);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .nav-link {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--slate-600);
+        padding: 6px 10px;
+        border-radius: 8px;
+      }
+
+      .nav-link:hover {
+        background: var(--slate-100);
+        color: var(--slate-900);
+      }
+
+      .lang-btn {
+        border: 1px solid var(--slate-200);
+        background: var(--white);
+        color: var(--slate-700);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .lang-btn:hover {
+        border-color: var(--indigo);
+        color: var(--indigo);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 64px 0 48px;
+        text-align: center;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--emerald-soft);
+        color: var(--emerald);
+        border: 1px solid #a7f3d0;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 9999px;
+        margin-bottom: 18px;
+      }
+
+      .badge-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 9999px;
+        background: #10b981;
+      }
+
+      h1 {
+        margin: 0 auto 14px;
+        max-width: 720px;
+        font-size: clamp(30px, 5vw, 44px);
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+      }
+
+      .lead {
+        margin: 0 auto 28px;
+        max-width: 620px;
+        font-size: 17px;
+        color: var(--slate-600);
+      }
+
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 12px 22px;
+        border-radius: 10px;
+        transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: var(--indigo);
+        color: var(--white);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+      }
+
+      .btn-primary:hover {
+        background: var(--indigo-dark);
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        background: var(--white);
+        color: var(--slate-700);
+        border: 1px solid var(--slate-200);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--slate-500);
+        color: var(--slate-900);
+      }
+
+      .hero-note {
+        margin-top: 14px;
+        font-size: 12px;
+        color: var(--slate-500);
+      }
+
+      /* Sections */
+      section {
+        padding: 36px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin: 0 0 8px;
+      }
+
+      .section-sub {
+        text-align: center;
+        color: var(--slate-600);
+        font-size: 14px;
+        margin: 0 0 28px;
+      }
+
+      /* Feature Grid */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--white);
+        border: 1px solid var(--slate-200);
+        border-radius: 14px;
+        padding: 20px;
+      }
+
+      .card h3 {
+        margin: 10px 0 6px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--slate-600);
+      }
+
+      .icon-box {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: var(--indigo-soft);
+        color: var(--indigo);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 15px;
+      }
+
+      /* Pricing */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .price-card {
+        background: var(--white);
+        border: 1px solid var(--slate-200);
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .price-card.pro {
+        border: 2px solid var(--indigo);
+        box-shadow: 0 12px 30px rgba(79, 70, 229, 0.12);
+      }
+
+      .price-tier {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--slate-500);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .price-card.pro .price-tier {
+        color: var(--indigo);
+      }
+
+      .price-amount {
+        margin: 8px 0 4px;
+        font-size: 36px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      .price-note {
+        font-size: 13px;
+        color: var(--slate-500);
+        margin-bottom: 18px;
+      }
+
+      .price-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 22px;
+        font-size: 13px;
+        color: var(--slate-700);
+        flex: 1;
+      }
+
+      .price-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 9px;
+      }
+
+      .check {
+        color: var(--emerald);
+        font-weight: 800;
+      }
+
+      /* Support */
+      .support-box {
+        background: var(--white);
+        border: 1px solid var(--slate-200);
+        border-radius: 14px;
+        padding: 22px;
+        max-width: 720px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .support-box h3 {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+
+      .support-box p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--slate-600);
+      }
+
+      .email-link {
+        color: var(--indigo);
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Footer */
+      footer {
+        margin-top: 36px;
+        border-top: 1px solid var(--slate-200);
+        background: var(--white);
+        padding: 22px 0;
+        font-size: 12px;
+        color: var(--slate-500);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 16px;
+      }
+
+      .footer-links a:hover {
+        color: var(--indigo);
+      }
+
+      /* Language toggle visibility */
+      [data-lang="ko"] {
+        display: none;
+      }
+      body.ko [data-lang="en"] {
+        display: none;
+      }
+      body.ko [data-lang="ko"] {
+        display: revert;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a class="brand" href="./index.html">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#4F46E5" />
+            <rect x="4.5" y="4.5" width="6.5" height="6.5" rx="1.6" fill="#FFFFFF" />
+            <rect x="13" y="4.5" width="6.5" height="6.5" rx="1.6" fill="#E0E7FF" />
+            <rect x="4.5" y="13" width="6.5" height="6.5" rx="1.6" fill="#E0E7FF" />
+            <rect x="13" y="13" width="6.5" height="6.5" rx="1.6" fill="#34D399" />
+          </svg>
+          <span>SheetSnap <span class="brand-sub">by Overreach</span></span>
+        </a>
+
+        <div class="nav-actions">
+          <a class="nav-link" href="#pricing">
+            <span data-lang="en">Pricing</span>
+            <span data-lang="ko">가격</span>
+          </a>
+          <a class="nav-link" href="./privacy.html">
+            <span data-lang="en">Privacy</span>
+            <span data-lang="ko">개인정보</span>
+          </a>
+          <button type="button" class="lang-btn" id="langToggle" aria-label="Toggle language">
+            <span data-lang="en">KO</span>
+            <span data-lang="ko">EN</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span data-lang="en">100% Local-First Chrome Extension · Zero Data Transmission</span>
+            <span data-lang="ko">100% 로컬 처리 크롬 확장 프로그램 · 외부 전송 0%</span>
+          </div>
+
+          <h1>
+            <span data-lang="en">Turn Any Web Table or Card List into Clean Excel &amp; CSV</span>
+            <span data-lang="ko">웹 표·JS 카드 리스트를 깔끔한 Excel · CSV로 바로 추출</span>
+          </h1>
+
+          <p class="lead">
+            <span data-lang="en">
+              SheetSnap detects HTML tables, dynamic React/JS card grids, clickable links, and images inside Chrome’s Side Panel—then exports clean TSV, UTF-8 BOM CSV, Excel (.xlsx) with real embedded photos, or JSON.
+            </span>
+            <span data-lang="ko">
+              Chrome 사이드패널에서 HTML 표, React/JS 카드 목록, 하이퍼링크, 이미지까지 자동 감지하고 TSV, 한글 호환 CSV(UTF-8 BOM), 실제 사진이 담긴 Excel(.xlsx), JSON으로 즉시 저장하세요.
+            </span>
+          </p>
+
+          <div class="hero-cta">
+            <a
+              class="btn btn-primary"
+              href="https://buy.polar.sh/polar_cl_yq1vqsqAm9Jloy9sX4RIgFUT7Spy5B5ZULE283o6MDG"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span data-lang="en">Get SheetSnap Pro — $9 Lifetime</span>
+              <span data-lang="ko">SheetSnap Pro 구매 — $9 평생</span>
+            </a>
+            <a class="btn btn-secondary" href="#features">
+              <span data-lang="en">Explore Features</span>
+              <span data-lang="ko">기능 살펴보기</span>
+            </a>
+          </div>
+
+          <p class="hero-note">
+            <span data-lang="en">No subscription · One-time payment · Instant license key for up to 3 devices</span>
+            <span data-lang="ko">구독 없음 · 1회 결제 · 기기 최대 3대 라이선스 키 즉시 발급</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features">
+        <div class="container">
+          <h2 class="section-title">
+            <span data-lang="en">Built for Clean Spreadsheets</span>
+            <span data-lang="ko">바로 쓸 수 있는 깔끔한 스프레드시트</span>
+          </h2>
+          <p class="section-sub">
+            <span data-lang="en">Everything runs locally inside your browser—fast, private, and reliable.</span>
+            <span data-lang="ko">모든 추출·변환 작업은 브라우저 내부에서만 실행됩니다.</span>
+          </p>
+
+          <div class="features">
+            <div class="card">
+              <div class="icon-box">▦</div>
+              <h3>
+                <span data-lang="en">Auto Table &amp; JS Card Detection</span>
+                <span data-lang="ko">표 · JS 카드 목록 자동 감지</span>
+              </h3>
+              <p>
+                <span data-lang="en">Automatically discovers HTML tables, ARIA grids, and repeating JS card layouts—even with randomized class names.</span>
+                <span data-lang="ko">HTML 표와 ARIA 그리드, 클래스명이 난수화된 React/JS 반복 카드까지 자동으로 찾아냅니다.</span>
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="icon-box">▣</div>
+              <h3>
+                <span data-lang="en">Excel (.xlsx) with Embedded Photos</span>
+                <span data-lang="ko">실제 사진이 담긴 Excel (.xlsx)</span>
+              </h3>
+              <p>
+                <span data-lang="en">Embeds real JPEG thumbnails directly inside your workbook so images display cleanly in desktop Excel without #BLOCKED! errors.</span>
+                <span data-lang="ko">외부 수식 대신 썸네일을 .xlsx 내부에 직접 삽입해 데스크톱 Excel에서도 #BLOCKED! 없이 바로 보입니다.</span>
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="icon-box">↻</div>
+              <h3>
+                <span data-lang="en">Auto-Pagination &amp; Infinite Scroll</span>
+                <span data-lang="ko">자동 페이지네이션 · 무한 스크롤</span>
+              </h3>
+              <p>
+                <span data-lang="en">Collects across Next buttons, Load More buttons, multi-page reloads, and virtual/infinite scroll feeds with automatic deduplication.</span>
+                <span data-lang="ko">다음 버튼, 더보기, 일반 페이지 이동, 무한·가상 스크롤 목록을 중복 제거하며 자동으로 이어 모읍니다.</span>
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="icon-box">✎</div>
+              <h3>
+                <span data-lang="en">Smart Column Editor</span>
+                <span data-lang="ko">간편한 열 편집</span>
+              </h3>
+              <p>
+                <span data-lang="en">Rename columns inline, drag to reorder, hide empty columns, and preview live results before copying or downloading.</span>
+                <span data-lang="ko">열 이름 인라인 수정, 드래그 순서 변경, 빈 열 숨기기와 실시간 미리보기를 한 화면에서 제공합니다.</span>
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="icon-box">↗</div>
+              <h3>
+                <span data-lang="en">Hyperlinks &amp; UTF-8 BOM CSV</span>
+                <span data-lang="ko">하이퍼링크 · 한글 호환 CSV</span>
+              </h3>
+              <p>
+                <span data-lang="en">Preserves clickable links in Excel, optionally cleans formatted prices into numbers, and exports Korean/Unicode-safe CSV files.</span>
+                <span data-lang="ko">Excel에서 바로 열리는 하이퍼링크와 숫자 정리 옵션, 깨짐 없는 UTF-8 BOM CSV를 기본 지원합니다.</span>
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="icon-box">⛨</div>
+              <h3>
+                <span data-lang="en">100% Local-First Privacy</span>
+                <span data-lang="ko">100% 로컬 프라이버시</span>
+              </h3>
+              <p>
+                <span data-lang="en">Zero tracking, zero ads, zero external upload of webpage data. Cookies and authentication headers are never accessed.</span>
+                <span data-lang="ko">광고·추적·외부 전송이 전혀 없으며 쿠키나 인증 헤더에 절대 접근하지 않습니다.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing">
+        <div class="container">
+          <h2 class="section-title">
+            <span data-lang="en">Simple, Lifetime Pricing</span>
+            <span data-lang="ko">단순한 평생 소장 요금제</span>
+          </h2>
+          <p class="section-sub">
+            <span data-lang="en">Try for free, upgrade once if SheetSnap saves you time.</span>
+            <span data-lang="ko">무료로 써보시고 필요할 때 한 번만 결제하세요.</span>
+          </p>
+
+          <div class="pricing-grid">
+            <div class="price-card">
+              <div class="price-tier">
+                <span data-lang="en">Free</span>
+                <span data-lang="ko">무료</span>
+              </div>
+              <div class="price-amount">$0</div>
+              <div class="price-note">
+                <span data-lang="en">Free forever</span>
+                <span data-lang="ko">영구 무료</span>
+              </div>
+              <ul class="price-list">
+                <li>
+                  <span class="check">✓</span>
+                  <span data-lang="en">Single-page table &amp; card extraction</span>
+                  <span data-lang="ko">1페이지 표 · 카드 추출</span>
+                </li>
+                <li>
+                  <span class="check">✓</span>
+                  <span data-lang="en">Up to 50 rows exported per sheet</span>
+                  <span data-lang="ko">최대 50행 복사 · 저장</span>
+                </li>
+                <li>
+                  <span class="check">✓</span>
+                  <span data-lang="en">TSV clipboard copy &amp; UTF-8 BOM CSV</span>
+                  <span data-lang="ko">엑셀 붙여넣기 복사 &amp; CSV</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="price-card pro">
+              <div class="price-tier">SheetSnap Pro</div>
+              <div class="price-amount">$9</div>
+              <div class="price-note">
+                <span data-lang="en">One-time payment · Lifetime license (up to 3 devices)</span>
+                <span data-lang="ko">1회 결제 · 평생 라이선스 (최대 3대 기기)</span>
+              </div>
+              <ul class="price-list">
+                <li>
+                  <span class="check">✓</span>
+                  <span data-lang="en">Unlimited row extraction &amp; export</span>
+                  <span data-lang="ko">행 수 무제한 추출 · 내보내기</span>
+                </li>
+                <li>
+                  <span class="check">✓</span>
+                  <span data-lang="en">Excel (.xlsx) with embedded photos &amp; JSON export</span>
+                  <span data-lang="ko">사진 삽입 Excel (.xlsx) &amp; JSON 저장</span>
+                </li>
+                <li>
+                  <span class="check">✓</span>
+                  <span data-lang="en">Auto-pagination &amp; infinite/virtual scroll collector</span>
+                  <span data-lang="ko">여러 페이지 자동 수집 · 무한 스크롤 누적</span>
+                </li>
+                <li>
+                  <span class="check">✓</span>
+                  <span data-lang="en">Read-only API/JSON network capture</span>
+                  <span data-lang="ko">읽기 전용 API/JSON 원본 데이터 감지</span>
+                </li>
+              </ul>
+              <a
+                class="btn btn-primary"
+                href="https://buy.polar.sh/polar_cl_yq1vqsqAm9Jloy9sX4RIgFUT7Spy5B5ZULE283o6MDG"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-lang="en">Buy Pro — $9 One-Time</span>
+                <span data-lang="ko">Pro 구매 — $9 평생</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Support & Refund -->
+      <section>
+        <div class="container">
+          <div class="support-box">
+            <div>
+              <h3>
+                <span data-lang="en">Support &amp; Refund Policy</span>
+                <span data-lang="ko">고객 지원 및 환불 안내</span>
+              </h3>
+              <p>
+                <span data-lang="en">
+                  Questions, license help, or a refund request? We offer a 14-day hassle-free refund if SheetSnap doesn’t fit your workflow.
+                </span>
+                <span data-lang="ko">
+                  문의, 라이선스 도움 또는 환불이 필요하시면 언제든 연락해 주세요. 결제 후 14일 이내 조건 없는 환불을 지원합니다.
+                </span>
+              </p>
+            </div>
+            <a class="email-link" href="mailto:overreach.world@gmail.com">overreach.world@gmail.com</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>© 2026 Overreach · SheetSnap</span>
+        <div class="footer-links">
+          <a href="./privacy.html">
+            <span data-lang="en">Privacy Policy</span>
+            <span data-lang="ko">개인정보처리방침</span>
+          </a>
+          <a href="mailto:overreach.world@gmail.com">
+            <span data-lang="en">Contact</span>
+            <span data-lang="ko">문의하기</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const btn = document.getElementById('langToggle');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          document.body.classList.toggle('ko');
+          document.documentElement.lang = document.body.classList.contains('ko') ? 'ko' : 'en';
+        });
+      })();
+    </script>
+  </body>
+</html>
